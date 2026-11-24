@@ -41,7 +41,7 @@ Thumbs.db
 *~
 
 # Mods are independent repositories. Never commit the Oasis mod here.
-/assets/custom/oasis/
+/assets/content/oasis/
 
 # Local JetBrains project configuration
 /.idea/

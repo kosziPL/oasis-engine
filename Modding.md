@@ -1,10 +1,10 @@
 # Modding Oasis Engine
 
-Oasis Engine is a standalone, experimental engine with a modified Psych Engine 0.6.3 content loader. This guide applies to engine builds and source from [the official Oasis Engine repository](https://github.com/kosziPL/oasis-engine). Install custom mods separately under `assets/custom/`.
+Oasis Engine is a standalone, experimental engine with a modified Psych Engine 0.6.3 content loader. This guide applies to engine builds and source from [the official Oasis Engine repository](https://github.com/kosziPL/oasis-engine). Install custom mods separately under `assets/content`.
 
 ## Install a mod
 
-In an extracted engine build, create `assets/custom/<folder>/` and place the mod there. Copy its contents, not an extra enclosing archive folder. Installing a mod does not require rebuilding the engine.
+In an extracted engine build, create `assets/content` and place the mod there. Copy its contents, not an extra enclosing archive folder. Installing a mod does not require rebuilding the engine.
 
 ```text
 assets/custom/my-mod/
@@ -35,7 +35,7 @@ disabled-mod|0
 
 The loader also discovers unlisted directories. Use `|0` to disable a mod. `pack.json` contains display metadata. A minimal example is shown below. The inherited `runsGlobally` flag participates in global asset resolution. Generic song scripts are scoped separately; a global asset override does not guarantee every script runs in every song.
 
-Example `assets/custom/my-mod/pack.json`:
+Example `assets/content`:
 
 ```json
 {
@@ -53,8 +53,8 @@ Start with this layout and the engine's editors. The archived `docs/modTemplate.
 
 [AssetManager](source/backend/managers/AssetManager.hx) resolves keys such as `images/example.png`:
 
-1. In base-game context (no current mod), an existing `assets/fnf/` file wins first.
-2. Otherwise, a matching entry in `assets/custom/priority.json` is tried.
+1. In base-game context (no current mod), an existing `assets/engine` file wins first.
+2. Otherwise, a matching entry in `assets/content` is tried.
 3. The current mod is tried, then global mods.
 4. Base FNF content and the OpenFL asset library provide fallbacks.
 
@@ -66,7 +66,7 @@ Example override:
 }
 ```
 
-This points to `assets/custom/my-mod/images/example.png`. It does not override an existing base-game file in base-game context.
+This points to `assets/content`. It does not override an existing base-game file in base-game context.
 
 `data/customPrefs.json` controls `load_tutorial`, `load_weeks`, `ignoreModWeekBlocks`, `default_note_asset_name`, and `title_tempo`. Week loading also checks `disable_base_game` in pack metadata, but currently only while adding unlisted mod directories. Do not rely on identical behavior for explicitly ordered mods.
 
@@ -93,7 +93,7 @@ In the runtime note loader, `floor(noteData / 4)` selects the character and `not
 
 Open Camera Editor from the editor menu, select a song, and press **H** for help. Tracks contain a `camera_events` array. Fields include `step`, `target_type`, `target_id`, `is_relative`, `x`, `y`, `zoom`, `ease`, `duration`, `standalone`, and `lock_note_movement`.
 
-**Current limitation:** `getCameraSavePath()` can write to the active mod's `data/<song>/camera.json`, while `getCameraPath()` checks `assets/custom/data/<song>/camera.json` and then `assets/data/<song>/camera.json`. Neither fallback uses `assets/fnf/data/`. Verify the actual load path before shipping a track; the save button alone does not establish that gameplay will load it.
+**Current limitation:** `getCameraSavePath()` can write to the active mod's `data/<song>/camera.json`, while `getCameraPath()` checks `assets/content` and then `assets/data/<song>/camera.json`. Neither fallback uses `assets/engine`. Verify the actual load path before shipping a track; the save button alone does not establish that gameplay will load it.
 
 | Built-in event | Values |
 | --- | --- |

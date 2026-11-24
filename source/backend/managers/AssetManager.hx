@@ -15,7 +15,7 @@ using StringTools;
 
 /**
  * A central handler for resolving all asset paths properly.
- * Supports a fallback system: priority.json > current mod > global mods > base fnf files > openfl library.
+ * Supports a fallback system: priority.json > current mod > global mods > engine assets > openfl library.
  */
 class AssetManager
 {
@@ -31,7 +31,7 @@ class AssetManager
 		if (priorityAssets != null) return;
 		priorityAssets = new Map<String, String>();
 		
-		var path = 'assets/custom/priority.json';
+		var path = Path.mods('priority.json');
 		if (FileSystem.exists(path))
 		{
 			try
@@ -63,10 +63,10 @@ class AssetManager
 		#if MODS_ALLOWED
 		init(); // ensure priority json is loaded
 
-		// 0. Base FNF (File System) ONLY if we are in FNF week (currentModDirectory empty)
+		// 0. Engine assets take precedence when no content pack is selected.
 		if (Path.currentModDirectory == null || Path.currentModDirectory == '')
 		{
-			var basePath = 'assets/fnf/$fullKey';
+			var basePath = Path.getPreloadPath(fullKey);
 			if (FileSystem.exists(basePath)) return basePath;
 		}
 
@@ -74,41 +74,41 @@ class AssetManager
 		if (priorityAssets != null && priorityAssets.exists(fullKey))
 		{
 			var mod = priorityAssets.get(fullKey);
-			var path = 'assets/custom/$mod/$fullKey';
+			var path = Path.mods(mod + '/' + fullKey);
 			if (FileSystem.exists(path)) return path;
 		}
 
 		// 2. Current Mod
 		if (Path.currentModDirectory != null && Path.currentModDirectory.length > 0)
 		{
-			var path = 'assets/custom/${Path.currentModDirectory}/$fullKey';
+			var path = Path.mods(Path.currentModDirectory + '/' + fullKey);
 			if (FileSystem.exists(path)) return path;
 		}
 
 		// 4. Global Mods
 		for (mod in Path.getGlobalMods())
 		{
-			var path = 'assets/custom/$mod/$fullKey';
+			var path = Path.mods(mod + '/' + fullKey);
 			if (FileSystem.exists(path)) return path;
 		}
 
 		#end
 
-		// 5. Base FNF (File System) as a final fallback for global mods or other mods
-		var basePath = 'assets/fnf/$fullKey';
+		// 5. Engine assets are the fallback for content packs.
+		var basePath = Path.getPreloadPath(fullKey);
 		if (FileSystem.exists(basePath)) return basePath;
 
 		// 5. OpenFL Asset Path
 		if (library != null && library != "preload" && library != "default")
 		{
-			return '$library:assets/fnf/$library/$fullKey';
+			return '$library:assets/engine/$library/$fullKey';
 		}
 		if (Path.currentLevel != null && Path.currentLevel != "shared")
 		{
-			var levelID = '${Path.currentLevel}:assets/fnf/${Path.currentLevel}/$fullKey';
+			var levelID = '${Path.currentLevel}:assets/engine/${Path.currentLevel}/$fullKey';
 			if (OpenFlAssets.exists(levelID)) return levelID;
 		}
-		var sharedID = 'shared:assets/fnf/shared/$fullKey';
+		var sharedID = 'shared:assets/engine/shared/$fullKey';
 		if (OpenFlAssets.exists(sharedID)) return sharedID;
 		
 		return basePath;

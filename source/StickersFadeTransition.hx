@@ -46,7 +46,7 @@ class StickerFadeTransition extends FlxSubState
 				directories.push(p);
 		}
 		
-		directories.push("assets/fnf/");
+		directories.push(Path.getPreloadPath());
 		
 		var foundStickers = false;
 		var foundSounds = false;

@@ -85,12 +85,12 @@ The CI job uses `macos-14`. Local macOS compilation and runtime behavior were no
 
 ## Engine source and packaged content
 
-Desktop builds copy `assets/fnf/`, `assets/custom/`, and `customList.txt`.
+Desktop builds copy `../assets/engine`, `../assets/content`, and `customList.txt`.
 Custom assets remain external files (`embed="false"`) for the filesystem loader.
 There is no `-DincludeMods` requirement.
 
 Use a clean source directory and fresh build output for a release. Any mod you
-install under `assets/custom/` can be copied into the resulting archive.
+install under `../assets/content` can be copied into the resulting archive.
 
 When switching revisions, move previous build output aside first: Lime does not
 reliably remove previously copied assets. Separate checkouts or worktrees keep

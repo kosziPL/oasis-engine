@@ -58,17 +58,17 @@ class CoolUtil
 		#if MODS_ALLOWED
 		// Check all mod directories and base game
 		var directories:Array<String> = [
-			'assets/fnf/data/$formattedSong/'
+			Path.getPreloadPath('data/$formattedSong/')
 		];
 		
 		var modsToCheck = Path.getGlobalMods().copy();
 		
 		for(mod in modsToCheck) {
-			directories.push('assets/custom/$mod/data/$formattedSong/');
+			directories.push(Path.mods('$mod/data/$formattedSong/'));
 		}
 		
 		if (Path.currentModDirectory != null && Path.currentModDirectory.length > 0) {
-			var d = 'assets/custom/${Path.currentModDirectory}/data/$formattedSong/';
+			var d = Path.mods('${Path.currentModDirectory}/data/$formattedSong/');
 			if (!directories.contains(d)) directories.insert(0, d);
 		}
 		

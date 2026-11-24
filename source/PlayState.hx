@@ -233,7 +233,14 @@ class PlayState extends MusicBeatState
 	private var curSong:String = "";
 
 	public var gfSpeed:Int = 1;
-	public var health:Float = 1;
+	public var health(default, set):Float = 1;
+
+	function set_health(value:Float):Float
+	{
+		// Match Psych Engine: avoid residual health after repeated fractional damage.
+		return health = FlxMath.roundDecimal(value, 5);
+	}
+
 	public var visualHealth:Float = 1;
 	public var combo:Int = 0;
 

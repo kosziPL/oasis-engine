@@ -93,9 +93,9 @@ class Path
 
 	public static var coreAssetsToKeep:Array<String> = [
 		// UI and Ratings
-		'sick', 'good', 'bad', 'shit', 'combo',
+		'sick', 'good', 'bad', 'shit',
 		'num0', 'num1', 'num2', 'num3', 'num4', 'num5', 'num6', 'num7', 'num8', 'num9',
-		'healthBar', 'timeBar', 'noteSplashes', 'ready', 'set', 'go', 'oasis_arrows',
+		'healthBar', 'timeBar', 'noteSplashes', 'ready', 'set', 'go', 'NOTE_assets',
 		
 		// SFX and Music
 		'intro1', 'intro2', 'intro3', 'introGo',
@@ -104,10 +104,11 @@ class Path
 	];
 
 	public static var dumpExclusions:Array<String> = [
-		'assets/fnf/music/freakyMenu.$SOUND_EXT',
-		'assets/fnf/music/breakfast.$SOUND_EXT',
-		'assets/fnf/music/tea-time.$SOUND_EXT',
-		'assets/fnf/music/e.o.a.b..$SOUND_EXT' // Question for Jkb - Did your Ai know that you need to add eoab right here?
+
+		'assets/engine/music/freakyMenu.$SOUND_EXT',
+		'assets/engine/music/breakfast.$SOUND_EXT',
+		'assets/engine/music/tea-time.$SOUND_EXT',
+		'assets/engine/music/e.o.a.b..$SOUND_EXT' // Question for Jkb - Did your Ai know that you need to add eoab right here?
 	];
 
 	public static function clearUnusedMemory()
@@ -212,7 +213,7 @@ class Path
 
 	inline public static function getPreloadPath(file:String = '')
 	{
-		return 'assets/fnf/$file';
+		return 'assets/engine/$file';
 	}
 
 	inline static public function file(file:String, type:AssetType = TEXT, ?library:String)
@@ -338,7 +339,7 @@ class Path
 	#if MODS_ALLOWED
 	inline static public function mods(key:String = '')
 	{
-		return 'assets/custom/' + key;
+		return 'assets/content/' + key;
 	}
 
 	inline static public function modsFont(key:String)
@@ -432,7 +433,7 @@ class Path
 	static public function getModDirectories():Array<String>
 	{
 		var list:Array<String> = [];
-		var modsFolder:String = 'assets/custom';
+		var modsFolder:String = mods();
 		if (FileSystem.exists(modsFolder))
 		{
 			for (folder in FileSystem.readDirectory(modsFolder))

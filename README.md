@@ -56,7 +56,7 @@ Gameplay also adds configurable movement on note hits, instant camera positionin
 
 ### Modding and engine internals
 
-Content lives in `assets/fnf/` and `assets/custom/<mod>/`. Oasis adds asset priority overrides, custom base-week preferences, character-attached Lua scripts, and seven Lua callbacks for character discovery, camera control, and shader colors.
+Content lives in `assets/engine` and `assets/content`. Oasis adds asset priority overrides, custom base-week preferences, character-attached Lua scripts, and seven Lua callbacks for character discovery, camera control, and shader colors.
 
 The loading pipeline includes background asset reads/decoding, main-thread dispatch, incremental note creation, BSON chart caches, Lua source caching, and optional GPU texture caching. These are implemented mechanisms, **not measured performance promises**. GPU caching is disabled by default and can cause visual issues on some hardware.
 
@@ -86,7 +86,7 @@ For a distributable Linux build:
 haxelib run lime build linux -final
 ```
 
-The resulting game is in `export/release/linux/bin/`. Build from a clean checkout of [the official repository](https://github.com/kosziPL/oasis-engine). Desktop builds also copy any mods present in `assets/custom/`; no extra build flag is needed. The [build guide](docs/BUILDING.md) covers setup scripts, native toolchains, other platforms, and dependency limitations.
+The resulting game is in `export/release/linux/bin/`. Build from a clean checkout of [the official repository](https://github.com/kosziPL/oasis-engine). Desktop builds also copy any mods present in `assets/content`; no extra build flag is needed. The [build guide](docs/BUILDING.md) covers setup scripts, native toolchains, other platforms, and dependency limitations.
 
 ## Repository layout
 

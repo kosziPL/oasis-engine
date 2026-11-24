@@ -30,7 +30,7 @@ class CustomPrefs
 
 		var path = Path.json("customPrefs");
 		if (path == null || !FileSystem.exists(path)) {
-			path = "assets/fnf/data/customPrefs.json";
+			path = Path.getPreloadPath("data/customPrefs.json");
 		}
 		
 		if (FileSystem.exists(path))

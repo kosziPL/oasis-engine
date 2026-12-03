@@ -116,8 +116,12 @@ class AssetManager
 
 	public static function getGraphic(key:String, library:String = null):FlxGraphic
 	{
-		var path = getPath(key + '.png', 'images', library);
-		
+		return getGraphicFromPath(getPath(key + '.png', 'images', library));
+	}
+
+	/** Load an already resolved asset without selecting a different content pack. */
+	public static function getGraphicFromPath(path:String):FlxGraphic
+	{
 		if (Path.currentTrackedAssets.exists(path))
 		{
 			if (!Path.localTrackedAssets.contains(path))
@@ -243,8 +247,11 @@ class AssetManager
 
 	public static function getSound(key:String, folder:String = 'sounds', library:String = null):Sound
 	{
-		var path = getPath(key + '.' + Path.SOUND_EXT, folder, library);
-		
+		return getSoundFromPath(getPath(key + '.' + Path.SOUND_EXT, folder, library));
+	}
+
+	public static function getSoundFromPath(path:String):Sound
+	{
 		if (Path.currentTrackedSounds.exists(path))
 		{
 			if (!Path.localTrackedAssets.contains(path))

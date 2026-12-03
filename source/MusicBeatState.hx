@@ -126,7 +126,7 @@ class MusicBeatState extends FlxUIState
 			var isExitingToFreeplay = (Type.getClassName(Type.getClass(curState)) == "PlayState" && Type.getClassName(Type.getClass(nextState)) == "FreeplayState");
 			
 			if (isExitingToFreeplay) {
-				var stickerTrans = new StickersFadeTransition.StickerFadeTransition(false);
+				var stickerTrans = new StickersFadeTransition.StickerFadeTransition(false, (cast curState:PlayState).stickerAssets);
 				leState.openSubState(stickerTrans);
 				stickerTrans.closeCallback = function() {
 					FlxTransitionableState.skipNextTransOut = true;

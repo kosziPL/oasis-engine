@@ -1,5 +1,7 @@
 package;
 
+import backend.managers.StickerManager;
+import backend.managers.StickerManager.StickerAssets;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxSubState;
@@ -7,22 +9,17 @@ import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.math.FlxMath;
 import flixel.util.FlxTimer;
 import flixel.graphics.FlxGraphic;
-#if sys
-import sys.FileSystem;
-#end
-
-using StringTools;
 
 class StickerFadeTransition extends FlxSubState
 {
 	var stickers:FlxTypedGroup<FlxSprite>;
-	var stickerPool:Array<String> = [];
-	var soundPool:Array<String> = [];
+	var assets:StickerAssets;
+	static var pendingAssets:StickerAssets;
 	var isRevealing:Bool = false;
 
 	public static var transitionSeed:Int = -1;
 
-	public function new(isRevealing:Bool = false)
+	public function new(isRevealing:Bool = false, ?selectedAssets:StickerAssets)
 	{
 		super();
 		this.isRevealing = isRevealing;
@@ -34,58 +31,13 @@ class StickerFadeTransition extends FlxSubState
 		stickers = new FlxTypedGroup<FlxSprite>();
 		add(stickers);
 
-		#if sys
-		var directories:Array<String> = [];
-		if (Path.currentModDirectory != null && Path.currentModDirectory.length > 0)
-			directories.push(Path.mods(Path.currentModDirectory + '/'));
-		
-		for (mod in Path.getGlobalMods())
-		{
-			var p = Path.mods(mod + '/');
-			if (!directories.contains(p))
-				directories.push(p);
-		}
-		
-		directories.push(Path.getPreloadPath());
-		
-		var foundStickers = false;
-		var foundSounds = false;
-		for (dir in directories)
-		{
-			var curImg = dir + "images/stickers/";
-			if (!foundStickers && FileSystem.exists(curImg))
-			{
-				for (file in FileSystem.readDirectory(curImg))
-				{
-					if (file.toLowerCase().endsWith(".png"))
-					{
-						var n = file.substring(0, file.length - 4);
-						if (!stickerPool.contains(n)) stickerPool.push(n);
-						foundStickers = true;
-					}
-				}
-			}
-			
-			var curSnd = dir + "sounds/stickers/";
-			if (!foundSounds && FileSystem.exists(curSnd))
-			{
-				for (file in FileSystem.readDirectory(curSnd))
-				{
-					if (file.toLowerCase().endsWith(".ogg"))
-					{
-						var n = file.substring(0, file.length - 4);
-						if (!soundPool.contains(n)) soundPool.push(n);
-						foundSounds = true;
-					}
-				}
-			}
-			
-			if (foundStickers && foundSounds) break;
-		}
-		#end
-
-		if (stickerPool.length == 0)
-			stickerPool = ['logo'];
+		assets = selectedAssets;
+		if (isRevealing && assets == null) assets = pendingAssets;
+		if (assets == null) assets = StickerManager.load(Path.currentModDirectory);
+		if (isRevealing)
+			pendingAssets = null;
+		else
+			pendingAssets = assets;
 
 		startTransition();
 	}
@@ -104,17 +56,15 @@ class StickerFadeTransition extends FlxSubState
 		FlxG.random.initialSeed = transitionSeed;
 
 		var loadedGraphics:Array<FlxGraphic> = [];
-		for (file in stickerPool)
+		for (file in assets.images)
 		{
-			var g = Path.image('stickers/' + file);
-			if (g == null)
-				g = Path.image(file);
+			var g = AssetManager.getGraphicFromPath(file);
 			if (g != null)
 				loadedGraphics.push(g);
 		}
 		if (loadedGraphics.length == 0)
 		{
-			var fallback = Path.image('logo');
+			var fallback = AssetManager.getGraphicFromPath(Path.getPreloadPath('images/logo.png'));
 			if (fallback != null)
 				loadedGraphics.push(fallback);
 		}
@@ -259,10 +209,10 @@ class StickerFadeTransition extends FlxSubState
 
 	function playStickerSound()
 	{
-		if (soundPool.length > 0)
+		if (assets.sounds.length > 0)
 		{
-			var snd = soundPool[FlxG.random.int(0, soundPool.length - 1)];
-			FlxG.sound.play(Path.sound('stickers/' + snd), 0.3);
+			var snd = assets.sounds[FlxG.random.int(0, assets.sounds.length - 1)];
+			FlxG.sound.play(AssetManager.getSoundFromPath(snd), 0.3);
 		}
 	}
 }

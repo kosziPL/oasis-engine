@@ -45,3 +45,7 @@ Thumbs.db
 
 # Local JetBrains project configuration
 /.idea/
+
+# old structure, ignored just in case
+assets/fnf
+assets/custom

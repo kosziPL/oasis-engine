@@ -64,6 +64,8 @@ import FunkinLua;
 import DialogueBoxPsych;
 import Conductor.Rating;
 import StickersFadeTransition;
+import backend.managers.StickerManager;
+import backend.managers.StickerManager.StickerAssets;
 #if !flash
 import flixel.addons.display.FlxRuntimeShader;
 import openfl.filters.ShaderFilter;
@@ -177,6 +179,7 @@ class PlayState extends MusicBeatState
 
 	public static var curStage:String = '';
 	public var vanillaHandler:VanillaWeekHandler;
+	public var stickerAssets:StickerAssets;
 	public static var isPixelStage:Bool = false;
 	public static var SONG:SwagSong = null;
 	public static var isStoryMode:Bool = false;
@@ -383,6 +386,7 @@ class PlayState extends MusicBeatState
 	public function getCurBeat():Int { return curBeat; }
 	override public function create()
 	{
+		stickerAssets = StickerManager.load(Path.currentModDirectory);
 		trace('--- PLAYSTATE TIMING: Entered create() at ' + flixel.FlxG.game.ticks + 'ms ---');
 		
 		var initSoundCount = 0;
@@ -4208,7 +4212,7 @@ class PlayState extends MusicBeatState
 					changedDifficulty = false;
 
 					CustomFadeTransition.nextCamera = camOther;
-					openSubState(new StickerFadeTransition(false));
+					openSubState(new StickerFadeTransition(false, stickerAssets));
 					new FlxTimer().start(1.5, function(_)
 					{
 						MusicBeatState.switchState(new StoryMenuState());

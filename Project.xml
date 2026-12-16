@@ -72,6 +72,7 @@
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<haxelib name="flixel" />
+	<haxelib name="openfl" />
 	<haxedef name='webgl' />
 
 	<!--In case you want to use the addons package-->

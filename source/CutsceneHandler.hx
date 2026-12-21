@@ -1,20 +1,13 @@
 package;
 
-import flixel.FlxCamera;
+import state.PlayState;
 import flixel.FlxG;
 import flixel.FlxBasic;
-import flixel.FlxObject;
 import flixel.FlxSprite;
-import flixel.graphics.atlas.FlxAtlas;
-import flixel.graphics.frames.FlxAtlasFrames;
-import flixel.group.FlxGroup.FlxTypedGroup;
+import flixel.animation.FlxAnimation;
 import flixel.system.FlxSound;
-import flixel.tweens.FlxEase;
-import flixel.tweens.FlxTween;
-import flixel.util.FlxTimer;
-import flixel.group.FlxSpriteGroup;
-import animateatlas.AtlasFrameMaker;
 import flixel.util.FlxSort;
+import openfl.media.Sound;
 
 class CutsceneHandler extends FlxBasic
 {
@@ -43,6 +36,65 @@ class CutsceneHandler extends FlxBasic
 
 	private var cutsceneTime:Float = 0;
 	private var firstFrame:Bool = false;
+	var voice:FlxSound;
+	var voiceStart:Float;
+	var tracks:Array<{sprite:FlxSprite, anim:FlxAnimation, start:Float, loop:Bool}> = [];
+
+	// Dialogue is the clock. Only silent gaps advance on the game clock.
+	public function playVoice(sound:Sound, start:Float = 0):Void
+	{
+		if (sound == null) return;
+		voice = FlxG.sound.play(sound);
+		if (voice == null || !voice.playing)
+		{
+			voice = null;
+			return;
+		}
+
+		voiceStart = start;
+		cutsceneTime = start;
+		voice.onComplete = function()
+		{
+			// FlxSound resets its time and can be recycled immediately after this callback.
+			cutsceneTime = Math.max(cutsceneTime, voiceStart + voice.length / 1000);
+			voice = null;
+		};
+	}
+
+	public function syncAnimation(sprite:FlxSprite, start:Float, loop:Bool = false):Void
+	{
+		var anim = sprite.animation.curAnim;
+		if (anim == null) return;
+		// Stop Flixel advancing these frames a second time at the gameplay playback rate.
+		anim.pause();
+		tracks.push({sprite: sprite, anim: anim, start: start, loop: loop || anim.looped});
+	}
+
+	function updateAnimations():Void
+	{
+		var i = tracks.length;
+		while (i > 0)
+		{
+			var track = tracks[--i];
+			var anim = track.anim;
+			if (track.sprite.animation.curAnim != anim || anim.finished)
+			{
+				tracks.splice(i, 1);
+				continue;
+			}
+			var frame = Math.floor((cutsceneTime - track.start) * anim.frameRate);
+			if (frame < 0) continue;
+			if (track.loop) frame %= anim.numFrames;
+			if (frame >= anim.numFrames)
+			{
+				tracks.splice(i, 1);
+				anim.finish();
+			}
+			else if (anim.curFrame != frame)
+				anim.curFrame = frame;
+		}
+	}
+
 	override function update(elapsed)
 	{
 		super.update(elapsed);
@@ -53,10 +105,25 @@ class CutsceneHandler extends FlxBasic
 			return;
 		}
 
-		cutsceneTime += elapsed;
+		if (voice != null && !voice.exists) voice = null;
+		if (voice == null)
+			cutsceneTime += elapsed;
+		else if (voice.playing)
+			cutsceneTime = Math.max(cutsceneTime, voiceStart + voice.time / 1000);
+		// Run the final cues before their sprites are destroyed, even after a long frame.
+		while(timedEvents.length > 0 && timedEvents[0][0] <= cutsceneTime)
+		{
+			var event = timedEvents.shift();
+			event[1]();
+		}
+		updateAnimations();
+
 		if(endTime <= cutsceneTime)
 		{
-			finishCallback();
+			for (track in tracks)
+				if (track.sprite.animation.curAnim == track.anim) track.anim.resume();
+			tracks.resize(0);
+			if(finishCallback != null) finishCallback();
 			if(finishCallback2 != null) finishCallback2();
 
 			for (spr in objects)
@@ -69,12 +136,6 @@ class CutsceneHandler extends FlxBasic
 			kill();
 			destroy();
 			PlayState.instance.remove(this);
-		}
-		
-		while(timedEvents.length > 0 && timedEvents[0][0] <= cutsceneTime)
-		{
-			timedEvents[0][1]();
-			timedEvents.splice(0, 1);
 		}
 	}
 

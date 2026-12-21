@@ -245,6 +245,16 @@ class AssetManager
 		return FlxAtlasFrames.fromSpriteSheetPacker(graphic, txtData);
 	}
 
+	public static function precacheSound(key:String, ?library:String):Void
+	{
+		getSound(key, 'sounds', library);
+	}
+
+	public static function precacheMusic(key:String, ?library:String):Void
+	{
+		getSound(key, 'music', library);
+	}
+
 	public static function getSound(key:String, folder:String = 'sounds', library:String = null):Sound
 	{
 		return getSoundFromPath(getPath(key + '.' + Path.SOUND_EXT, folder, library));

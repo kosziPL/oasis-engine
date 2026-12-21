@@ -1,6 +1,9 @@
 package;
 
+import state.PlayState;
+import ui.hud.Note;
 import flixel.FlxG;
+import state.editor.ChartingState;
 import sys.thread.Thread;
 
 
@@ -148,7 +151,7 @@ class DynamicStreamLoader
 			swagNote.noteType = songNotes[3];
 			
 			if (!Std.isOfType(songNotes[3], String))
-				swagNote.noteType = editors.ChartingState.noteTypeList[songNotes[3]]; 
+				swagNote.noteType = ChartingState.noteTypeList[songNotes[3]];
 				
 			swagNote.scrollFactor.set();
 			var susLength:Float = swagNote.sustainLength;

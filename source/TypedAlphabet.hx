@@ -1,5 +1,6 @@
 package;
 
+import ui.Alphabet;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.graphics.frames.FlxAtlasFrames;

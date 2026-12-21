@@ -1,5 +1,6 @@
 package;
 
+import backend.managers.DifficultyManager;
 import flixel.FlxG;
 
 using StringTools;
@@ -103,7 +104,7 @@ class Highscore
 
 	public static function formatSong(song:String, diff:Int):String
 	{
-		return Path.formatToSongPath(song) + CoolUtil.getDifficultyFilePath(diff);
+		return Path.formatToSongPath(song) + DifficultyManager.getDifficultyFilePath(diff);
 	}
 
 	public static function getScore(song:String, diff:Int):Int

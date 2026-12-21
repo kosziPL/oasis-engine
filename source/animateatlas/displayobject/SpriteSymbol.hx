@@ -168,8 +168,7 @@ class SpriteSymbol extends Sprite {
 				newSymbol = oldSymbol;
 			} else {
 				if (oldSymbol != null) {
-					if (oldSymbol.parent != null)
-						oldSymbol.removeChild(oldSymbol);
+					layer.removeChildAt(i);
 					_library.putSymbol(oldSymbol);
 				}
 

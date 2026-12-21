@@ -109,7 +109,7 @@ Open Camera Editor from the editor menu, select a song, and press **H** for help
 
 ## Lua additions
 
-In addition to the inherited Psych API, [FunkinLua](source/FunkinLua.hx) registers:
+In addition to the inherited Psych API, [FunkinLua](source/backend/modding/FunkinLua.hx) registers:
 
 ```lua
 getCharacterNames()

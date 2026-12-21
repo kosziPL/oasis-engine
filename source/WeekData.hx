@@ -1,5 +1,7 @@
 package;
 
+import backend.util.FileUtil;
+import state.PlayState;
 #if MODS_ALLOWED
 import sys.io.File;
 import sys.FileSystem;
@@ -102,7 +104,7 @@ class WeekData {
 
 		if(FileSystem.exists(modsListPath))
 		{
-			var stuff:Array<String> = CoolUtil.coolTextFile(modsListPath);
+			var stuff:Array<String> = FileUtil.readLines(modsListPath);
 			for (i in 0...stuff.length)
 			{
 				var splitName:Array<String> = stuff[i].trim().split('|');
@@ -157,7 +159,7 @@ class WeekData {
 			var loadedFromList:Array<String> = [];
 			var weekListPath = directory + 'weekList.txt';
 			if(sys.FileSystem.exists(weekListPath)) {
-				var sexList:Array<String> = CoolUtil.coolTextFile(weekListPath);
+				var sexList:Array<String> = FileUtil.readLines(weekListPath);
 				for (daWeek in sexList) {
 					var path:String = directory + daWeek + '.json';
 					if(sys.FileSystem.exists(path)) {
@@ -253,7 +255,7 @@ class WeekData {
 		#if MODS_ALLOWED
 		if (FileSystem.exists("customList.txt"))
 		{
-			var list:Array<String> = CoolUtil.listFromString(File.getContent("customList.txt"));
+			var list:Array<String> = FileUtil.readLines('customList.txt');
 			var foundTheTop = false;
 			for (i in list)
 			{

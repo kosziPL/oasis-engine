@@ -23,52 +23,52 @@ certification of every release.
 
 | Feature | Comparison | Implementation and scope |
 | --- | --- | --- |
-| Main-menu layout and per-entry colors | Changed | [MainMenuState.hx](../source/MainMenuState.hx) — Oasis menu composition and navigation. |
+| Main-menu layout and per-entry colors | Changed | [state/MainMenuState.hx](../source/state/MainMenuState.hx) — Oasis menu composition and navigation. |
 | Freeplay categories | Added | [WeekData.hx](../source/WeekData.hx) — Category metadata and a separate category-selection screen. |
-| Quick week selector | Added | [FreeplayWeekSubstate.hx](../source/FreeplayWeekSubstate.hx) — Tab opens direct week selection; Freeplay also supports adjacent-week navigation. |
-| Audio preview controls | Changed | [FreeplayState.hx](../source/FreeplayState.hx) — Instrumental/vocal preview, speed changes and five-second seeking; basic preview already existed upstream. |
-| Chart-based difficulty discovery | Added | [CoolUtil.hx](../source/CoolUtil.hx) — Discover available song charts instead of offering only fixed difficulty names. |
+| Quick week selector | Added | [state/substate/FreeplayWeekSubstate.hx](../source/state/substate/FreeplayWeekSubstate.hx) — Tab opens direct week selection; Freeplay also supports adjacent-week navigation. |
+| Audio preview controls | Changed | [state/FreeplayState.hx](../source/state/FreeplayState.hx) — Instrumental/vocal preview, speed changes and five-second seeking; basic preview already existed upstream. |
+| Chart-based difficulty discovery | Added | [DifficultyManager.hx](../source/backend/managers/DifficultyManager.hx) discovers available song charts and applies the week's difficulty settings. |
 | Remembered Freeplay selection | Added | [ClientPrefs.hx](../source/ClientPrefs.hx) — Remember week and song selection within the running session; these fields are not persisted by saveSettings(). |
-| Sticker transitions | Added | [StickersFadeTransition.hx](../source/StickersFadeTransition.hx) — Custom transition used when returning between gameplay and Freeplay. |
-| Pause presentation | Changed | [PauseSubState.hx](../source/PauseSubState.hx) — Different pause music/presentation; pause, retry and practice are inherited. |
+| Sticker transitions | Added | [state/substate/StickerFadeTransition.hx](../source/state/substate/StickerFadeTransition.hx) — Custom transition used when returning between gameplay and Freeplay. |
+| Pause presentation | Changed | [state/substate/PauseSubState.hx](../source/state/substate/PauseSubState.hx) — Different pause music/presentation; pause, retry and practice are inherited. |
 
 ### Characters and charting
 
 | Feature | Comparison | Implementation and scope |
 | --- | --- | --- |
-| Native extra performers | Added | [Song.hx](../source/Song.hx) — Extra-character data, runtime groups, side ownership and positions; four directions per performer. |
-| Character lanes and dynamic editor columns | Added | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Characters tab, dynamic lane count and logical/visual column mapping. |
-| Legacy lane conversion | Added | [PlayState.hx](../source/PlayState.hx) — Converts old section-relative lanes when camFocus is absent; current lanes encode character IDs. |
-| Bot Notes | Added | [Note.hx](../source/Note.hx) — Automatic/invisible note type for performer animations. |
-| Character previews and focus indicator | Added | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Animated chart-editor previews and section-focus display. |
-| Multi-note selection, drag and clipboard | Added | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Selection rectangles, moving multiple notes, copy/cut/paste. |
-| Undo snapshots | Added | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Note-edit undo history; a declared redos array does not establish functional redo. |
-| Selected-character section swapping | Changed | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Extends upstream section swapping to chosen character lanes; duet/mirror/section copy are inherited. |
-| Playtest speed | Changed | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Editor playtest playback-rate control; general playback rate already existed in Psych. |
-| Author metadata | Added | [Song.hx](../source/Song.hx) — Author field is edited in Metadata and displayed alongside the song title. |
-| Additional editor-only fields | Partial | [Song.hx](../source/Song.hx) — gameOverChar, useCameraEditor and extraChars.noteSkin are saved, but have no gameplay readers. |
-| Character Lua attachment | Added | [Character.hx](../source/Character.hx) — Character editor saves addScript; runtime loads characters/scripts and binds the itself alias. |
-| Linux editor save dialogs | Changed | [editors/ChartingState.hx](../source/editors/ChartingState.hx) — Chart, character, week and dialogue editors launch zenity on Linux. |
+| Native extra performers | Added | [backend/core/Song.hx](../source/backend/core/Song.hx) — Extra-character data, runtime groups, side ownership and positions; four directions per performer. |
+| Character lanes and dynamic editor columns | Added | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Characters tab, dynamic lane count and logical/visual column mapping. |
+| Legacy lane conversion | Added | [state/PlayState.hx](../source/state/PlayState.hx) — Converts old section-relative lanes when camFocus is absent; current lanes encode character IDs. |
+| Bot Notes | Added | [ui/hud/Note.hx](../source/ui/hud/Note.hx) — Automatic/invisible note type for performer animations. |
+| Character previews and focus indicator | Added | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Animated chart-editor previews and section-focus display. |
+| Multi-note selection, drag and clipboard | Added | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Selection rectangles, moving multiple notes, copy/cut/paste. |
+| Undo snapshots | Added | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Note-edit undo history; a declared redos array does not establish functional redo. |
+| Selected-character section swapping | Changed | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Extends upstream section swapping to chosen character lanes; duet/mirror/section copy are inherited. |
+| Playtest speed | Changed | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Editor playtest playback-rate control; general playback rate already existed in Psych. |
+| Author metadata | Added | [backend/core/Song.hx](../source/backend/core/Song.hx) — Author field is edited in Metadata and displayed alongside the song title. |
+| Additional editor-only fields | Partial | [backend/core/Song.hx](../source/backend/core/Song.hx) — gameOverChar, useCameraEditor and extraChars.noteSkin are saved, but have no gameplay readers. |
+| Character Lua attachment | Added | [objects/Character.hx](../source/objects/Character.hx) — Character editor saves addScript; runtime loads characters/scripts and binds the itself alias. |
+| Linux editor save dialogs | Changed | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Chart, character, week and dialogue editors launch zenity on Linux. |
 
 ### Camera and gameplay
 
 | Feature | Comparison | Implementation and scope |
 | --- | --- | --- |
-| Camera editor and song selector | Added; limited | [editors/CameraEditorState.hx](../source/editors/CameraEditorState.hx) — Timeline/inspector, playback, seeking, dragging, capture, help, save and legacy event import; path mismatch remains. |
-| Camera-event schema and playback | Added; limited | [PlayState.hx](../source/PlayState.hx) — Step-based targets, relative/absolute positions, zoom, easing, duration, standalone control and movement locking. |
+| Camera editor and song selector | Added; limited | [state/editor/CameraEditorState.hx](../source/state/editor/CameraEditorState.hx) — Timeline/inspector, playback, seeking, dragging, capture, help, save and legacy event import; path mismatch remains. |
+| Camera-event schema and playback | Added; limited | [state/PlayState.hx](../source/state/PlayState.hx) — Step-based targets, relative/absolute positions, zoom, easing, duration, standalone control and movement locking. |
 | Section camera focus | Added | [Section.hx](../source/Section.hx) — Explicit character ID rather than only mustHitSection. |
 | Note-reactive camera controls | Added | [ClientPrefs.hx](../source/ClientPrefs.hx) — Configurable hit movement and strength; smart tracking controls are available through Lua. |
 | Expanded camera clipping | Added | [SmartCamera.hx](../source/SmartCamera.hx) — Scroll-rectangle handling for zoomed cameras; split cameras disable smart clipping. |
-| Split-screen cameras | Added | [PlayState.hx](../source/PlayState.hx) — Separate Dad/Boyfriend views with animated activation and divider position. |
-| Instant camera position | Added | [PlayState.hx](../source/PlayState.hx) — Immediate position event plus Lua callback. |
-| Icon and performer visibility events | Added | [PlayState.hx](../source/PlayState.hx) — Change Icon and Show Extra Character; Change Character also extends numeric targeting. |
-| Marvelous judgement | Added | [PlayState.hx](../source/PlayState.hx) — 20 ms window, 500 points and judgement counter. |
+| Split-screen cameras | Added | [state/PlayState.hx](../source/state/PlayState.hx) — Separate Dad/Boyfriend views with animated activation and divider position. |
+| Instant camera position | Added | [state/PlayState.hx](../source/state/PlayState.hx) — Immediate position event plus Lua callback. |
+| Icon and performer visibility events | Added | [state/PlayState.hx](../source/state/PlayState.hx) — Change Icon and Show Extra Character; Change Character also extends numeric targeting. |
+| Marvelous judgement | Added | [state/PlayState.hx](../source/state/PlayState.hx) — 20 ms window, 500 points and judgement counter. |
 | Oasis HUD and combo placement | Added | [ClientPrefs.hx](../source/ClientPrefs.hx) — Layout selection, rating counters and game/HUD-camera combo positioning. |
-| Multiple/winning health icons | Added | [HealthIcon.hx](../source/HealthIcon.hx) — Three-frame icon detection; runtime maintains player/opponent icon arrays. |
-| Achievement reset UI | Added | [AchievementResettingSubState.hx](../source/AchievementResettingSubState.hx) — Reset one achievement or all, with confirmation. |
-| Base achievements and engine bonus | Changed | [Achievements.hx](../source/Achievements.hx) — The current engine uses the 16 base FNF/Psych awards plus an independent award for selecting 1000 FPS. |
-| 1000 FPS option limit | Changed | [options/GraphicsSettingsSubState.hx](../source/options/GraphicsSettingsSubState.hx) — Raises the configurable cap and awards exaggerated when the setting reaches 1000 FPS. This rewards the setting, not measured attainable FPS. |
-| Song error recovery screen | Added | [GameCrashState.hx](../source/GameCrashState.hx) — Caught song errors offer Freeplay/Chart Editor recovery; not a universal native-crash recovery system. |
+| Multiple/winning health icons | Added | [ui/hud/HealthIcon.hx](../source/ui/hud/HealthIcon.hx) — Three-frame icon detection; runtime maintains player/opponent icon arrays. |
+| Achievement reset UI | Added | [state/substate/AchievementResettingSubState.hx](../source/state/substate/AchievementResettingSubState.hx) — Reset one achievement or all, with confirmation. |
+| Base achievements and engine bonus | Changed | [ui/Achievements.hx](../source/ui/Achievements.hx) — The current engine uses the 16 base FNF/Psych awards plus an independent award for selecting 1000 FPS. |
+| 1000 FPS option limit | Changed | [state/option/GraphicsSettingsSubState.hx](../source/state/option/GraphicsSettingsSubState.hx) — Raises the configurable cap and awards exaggerated when the setting reaches 1000 FPS. This rewards the setting, not measured attainable FPS. |
+| Song error recovery screen | Added | [state/GameCrashState.hx](../source/state/GameCrashState.hx) — Caught song errors offer Freeplay/Chart Editor recovery; not a universal native-crash recovery system. |
 
 ### Content and scripting
 
@@ -76,9 +76,9 @@ certification of every release.
 | --- | --- | --- |
 | Central asset resolver and priority overrides | Added | [AssetManager.hx](../source/backend/managers/AssetManager.hx) — priority.json, current/global mod fallback and assets/fnf; existing base assets win in base context. |
 | Custom base-content preferences | Added | [CustomPrefs.hx](../source/CustomPrefs.hx) — Tutorial/weeks, mod week blocking, note asset name and title tempo. |
-| Mod-specific window and Discord metadata | Added | [TitleState.hx](../source/TitleState.hx) — pack.json window_name and discord_rpc fields; Discord Rich Presence itself is inherited. |
-| Lua source cache | Added | [FunkinLua.hx](../source/FunkinLua.hx) — Caches source text by path and loads it through LuaL.dostring. |
-| Seven Lua callbacks | Added | [FunkinLua.hx](../source/FunkinLua.hx) — getCharacterNames, setShaderColor, setCameraPositionInstant, set/getSmartCamera, set/getSmartCorners. |
+| Mod-specific window and Discord metadata | Added | [state/TitleState.hx](../source/state/TitleState.hx) — pack.json window_name and discord_rpc fields; Discord Rich Presence itself is inherited. |
+| Lua source cache | Added | [backend/modding/FunkinLua.hx](../source/backend/modding/FunkinLua.hx) — Caches source text by path and loads it through LuaL.dostring. |
+| Seven Lua callbacks | Added | [backend/modding/FunkinLua.hx](../source/backend/modding/FunkinLua.hx) — getCharacterNames, setShaderColor, setCameraPositionInstant, set/getSmartCamera, set/getSmartCorners. |
 
 ### Loading and internals
 
@@ -102,7 +102,7 @@ Lua scripting, HScript `runHaxeCode` facilities, Story Mode, the base FNF weeks,
 
 These findings come from source inspection unless a build result is explicitly stated.
 
-1. **Camera save/load mismatch.** [PlayState](../source/PlayState.hx), `getCameraSavePath()` and `getCameraPath()`, disagree about active-mod paths. Loading checks `../assets/content`, then legacy `assets/data/<song>/camera.json`; saving can select `../assets/content`. The fallback also bypasses `../assets/engine`. Camera Editor exists and runs through the menu, but saved-track portability is not certified.
+1. **Camera save/load mismatch.** [PlayState](../source/state/PlayState.hx), `getCameraSavePath()` and `getCameraPath()`, disagree about active-mod paths. Loading checks `../assets/content`, then legacy `assets/data/<song>/camera.json`; saving can select `../assets/content`. The fallback also bypasses `../assets/engine`. Camera Editor exists and runs through the menu, but saved-track portability is not certified.
 2. **Editor fields without runtime consumers.** `song.gameOverChar`, `song.useCameraEditor`, and `extraChars.noteSkin` are serialized by the editor but are not read by gameplay. The camera-track loader does not honor that toggle. Runtime character IDs follow array order rather than the optional stored `charID`.
 3. **Shared character scripts.** `characterScripts()` deduplicates by full script path and reassigns the bound character. Two performers using one script do not get independent instances. The property alias is `itself`.
 4. **Base-game disabling depends on discovery order.** [WeekData](../source/WeekData.hx) checks `disable_base_game` while adding previously unlisted mod directories. Explicitly ordered mods can bypass that check. Custom base-week preferences are a separate mechanism.

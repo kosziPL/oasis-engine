@@ -1,5 +1,6 @@
 package backend.managers;
 
+import backend.util.FileUtil;
 import animateatlas.AtlasFrameMaker;
 import flixel.math.FlxPoint;
 import flixel.graphics.frames.FlxFrame.FlxFrameAngle;
@@ -398,7 +399,7 @@ class Path
 		var path:String = 'customList.txt';
 		if (FileSystem.exists(path))
 		{
-			var list:Array<String> = CoolUtil.coolTextFile(path);
+			var list:Array<String> = FileUtil.readLines(path);
 			for (i in list)
 			{
 				var dat = i.split("|");

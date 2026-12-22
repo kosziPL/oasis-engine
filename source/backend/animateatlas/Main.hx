@@ -1,21 +1,21 @@
-package;
+package backend.animateatlas;
 
-import animateatlas.JSONData.AtlasData;
+import backend.animateatlas.JSONData.AtlasData;
 import openfl.display.BitmapData;
-import animateatlas.JSONData.AnimationData;
+import backend.animateatlas.JSONData.AnimationData;
 import openfl.display.FPS;
 import openfl.Lib;
 import openfl.events.MouseEvent;
-import animateatlas.HelperEnums.LoopMode;
+import backend.animateatlas.HelperEnums.LoopMode;
 import openfl.events.Event;
 import openfl.display.Tilemap;
 import openfl.display.Tileset;
 import openfl.Assets;
 import haxe.Json;
-import animateatlas.tilecontainer.TileAnimationLibrary;
-import animateatlas.tilecontainer.TileContainerMovieClip;
-import animateatlas.displayobject.SpriteAnimationLibrary;
-import animateatlas.displayobject.SpriteMovieClip;
+import backend.animateatlas.tilecontainer.TileAnimationLibrary;
+import backend.animateatlas.tilecontainer.TileContainerMovieClip;
+import backend.animateatlas.displayobject.SpriteAnimationLibrary;
+import backend.animateatlas.displayobject.SpriteMovieClip;
 import openfl.display.Sprite;
 
 class Main extends Sprite {
@@ -78,7 +78,7 @@ class Main extends Sprite {
 
 	public function addSpriteGirl(_) {
 		for (i in 0...1) {
-			var t = ss.createAnimation();
+			var t = ss.createAnimation(false);
 			t.x = mouseX + i * 20 * (-1 * i % 2);
 			t.y = mouseY + i * 20 * (-1 * i % 2);
 

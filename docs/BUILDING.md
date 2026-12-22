@@ -35,7 +35,7 @@ Use Haxe **4.2.5**, Neko, Git, and a native C++ toolchain. The project's `.haxer
 
 Git dependencies are not pinned to commits. The existing npm lockfile pins the lix installation, but this is **not a fully reproducible Haxe dependency lock**. Preserve the installed Git revisions when recording a release build. GameJolt is no longer an engine dependency.
 
-The engine overrides classes under `source/flixel/`, `source/lime/`, and `source/openfl/`. Arbitrary dependency upgrades can invalidate these overrides.
+The engine overrides classes under `source/backend/patches/`. The `flixel`, `lime`, and `openfl` directories retain their original package names and share a dedicated classpath declared in `Project.xml`. Arbitrary dependency upgrades can invalidate these overrides.
 
 ## Linux setup
 

@@ -1,4 +1,4 @@
-package animateatlas.displayobject;
+package backend.animateatlas.displayobject;
 
 import openfl.filters.GlowFilter;
 import openfl.filters.BlurFilter;
@@ -10,20 +10,20 @@ import openfl.display.Sprite;
 import openfl.errors.ArgumentError;
 import openfl.geom.Rectangle;
 import openfl.errors.Error;
-import animateatlas.JSONData.ElementData;
-import animateatlas.HelperEnums.LoopMode;
-import animateatlas.HelperEnums.SymbolType;
+import backend.animateatlas.JSONData.ElementData;
+import backend.animateatlas.HelperEnums.LoopMode;
+import backend.animateatlas.HelperEnums.SymbolType;
 import openfl.display.FrameLabel;
-import animateatlas.JSONData.SymbolData;
-import animateatlas.JSONData.SymbolInstanceData;
-import animateatlas.JSONData.LayerData;
-import animateatlas.JSONData.BitmapPosData;
-import animateatlas.JSONData.Matrix3DData;
-import animateatlas.JSONData.LayerFrameData;
-import animateatlas.JSONData.ColorData;
+import backend.animateatlas.JSONData.SymbolData;
+import backend.animateatlas.JSONData.SymbolInstanceData;
+import backend.animateatlas.JSONData.LayerData;
+import backend.animateatlas.JSONData.BitmapPosData;
+import backend.animateatlas.JSONData.Matrix3DData;
+import backend.animateatlas.JSONData.LayerFrameData;
+import backend.animateatlas.JSONData.ColorData;
 import openfl.geom.Matrix;
 import openfl.geom.ColorTransform;
-import animateatlas.JSONData.FilterData;
+import backend.animateatlas.JSONData.FilterData;
 
 class SpriteSymbol extends Sprite {
 	public var currentLabel(get, never):String;
@@ -137,7 +137,7 @@ class SpriteSymbol extends Sprite {
 		_composedFrame = _currentFrame;
 	}
 
-	@:access(animateatlas)
+	@:access(backend.animateatlas)
 	private function updateLayer(layerIndex:Int):Void {
 		var layer:Sprite = getLayer(layerIndex);
 		var frameData:LayerFrameData = getFrameData(layerIndex, _currentFrame);
@@ -230,7 +230,7 @@ class SpriteSymbol extends Sprite {
 		}
 	}
 
-	@:access(animateatlas)
+	@:access(backend.animateatlas)
 	public function setBitmap(data:BitmapPosData):Void {
 		if (data != null) {
 			var spriteData = _library.getSpriteData(data.name + "");
@@ -266,7 +266,7 @@ class SpriteSymbol extends Sprite {
 				_bitmap.parent.removeChild(_bitmap);
 		}
 	}
-	@:access(animateatlas)
+	@:access(backend.animateatlas)
 	private function setFilterData(data:FilterData):Void{
 		var blur:BlurFilter;
 		var glow:GlowFilter;

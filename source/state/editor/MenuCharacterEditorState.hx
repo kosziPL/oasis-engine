@@ -1,6 +1,6 @@
 package state.editor;
 
-import objects.MenuCharacter;
+import object.MenuCharacter;
 import state.MusicBeatState;
 import state.TitleState;
 #if desktop

@@ -47,7 +47,7 @@ certification of every release.
 | Playtest speed | Changed | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Editor playtest playback-rate control; general playback rate already existed in Psych. |
 | Author metadata | Added | [backend/core/Song.hx](../source/backend/core/Song.hx) — Author field is edited in Metadata and displayed alongside the song title. |
 | Additional editor-only fields | Partial | [backend/core/Song.hx](../source/backend/core/Song.hx) — gameOverChar, useCameraEditor and extraChars.noteSkin are saved, but have no gameplay readers. |
-| Character Lua attachment | Added | [objects/Character.hx](../source/objects/Character.hx) — Character editor saves addScript; runtime loads characters/scripts and binds the itself alias. |
+| Character Lua attachment | Added | [object/Character.hx](../source/object/Character.hx) — Character editor saves addScript; runtime loads characters/scripts and binds the itself alias. |
 | Linux editor save dialogs | Changed | [state/editor/ChartingState.hx](../source/state/editor/ChartingState.hx) — Chart, character, week and dialogue editors launch zenity on Linux. |
 
 ### Camera and gameplay

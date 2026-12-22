@@ -3,10 +3,10 @@ package state;
 import backend.managers.DifficultyManager;
 import backend.util.MathUtil;
 import backend.modding.FunkinLua;
-import objects.AttachedSprite;
-import objects.Character;
-import objects.ModchartSprite;
-import objects.ModchartText;
+import object.AttachedSprite;
+import object.Character;
+import object.ModchartSprite;
+import object.ModchartText;
 import state.substate.GameOverSubstate;
 import state.substate.PauseSubState;
 import state.substate.StickerFadeTransition;
@@ -1625,7 +1625,7 @@ class PlayState extends MusicBeatState
 		var i:Int = 0;
 		while (i < eventNotes.length)
 		{
-			if (eventNotes[i].strumTime > 0)
+			if (eventNotes[i].strumTime > ClientPrefs.noteOffset)
 				break;
 
 			if (eventShouldRunEarly(eventNotes[i].event))
@@ -1668,7 +1668,7 @@ class PlayState extends MusicBeatState
 			}
 
 			startedCountdown = true;
-			Conductor.songPosition = -Conductor.crochet * 5;
+			Conductor.songPosition = -Conductor.crochet * 5 + Math.min(0, ClientPrefs.noteOffset);
 			setOnLuas('startedCountdown', true);
 			callOnLuas('onCountdownStarted', []);
 
@@ -1685,7 +1685,10 @@ class PlayState extends MusicBeatState
 			}
 			else if (skipCountdown)
 			{
-				setSongTime(0);
+				// Leave time to hit notes that a negative offset moves before the audio starts.
+				Conductor.songPosition = ClientPrefs.noteOffset < 0
+					? ClientPrefs.noteOffset - Math.max(Conductor.crochet, Conductor.safeZoneOffset)
+					: 0;
 				return;
 			}
 
@@ -1945,6 +1948,7 @@ class PlayState extends MusicBeatState
 		vocals.play();
 		Conductor.songPosition = time;
 		songTime = time;
+		songAudioCompleted = false;
 	}
 
 	function startNextDialogue()
@@ -1961,11 +1965,13 @@ class PlayState extends MusicBeatState
 	var previousFrameTime:Int = 0;
 	var lastReportedPlayheadPosition:Int = 0;
 	var songTime:Float = 0;
+	var songAudioCompleted:Bool = false;
 
 	function startSong():Void
 	{
 		trace('--- PLAYSTATE TIMING: Entered startSong() at ' + flixel.FlxG.game.ticks + 'ms ---');
 		startingSong = false;
+		songAudioCompleted = false;
 
 		previousFrameTime = FlxG.game.ticks;
 		lastReportedPlayheadPosition = 0;
@@ -1978,7 +1984,9 @@ class PlayState extends MusicBeatState
 
 		FlxG.sound.playMusic(Path.inst(PlayState.SONG.song), 1, false);
 		FlxG.sound.music.pitch = playbackRate;
-		FlxG.sound.music.onComplete = finishSong.bind();
+		// FlxSound still cleans up its channel after invoking onComplete.
+		// Let update() finish the song before switching to menu music.
+		FlxG.sound.music.onComplete = function() songAudioCompleted = true;
 		
 		vocals.play();
 		vocals.pitch = playbackRate;
@@ -2345,7 +2353,7 @@ class PlayState extends MusicBeatState
 			#if desktop
 			if (startTimer != null && startTimer.finished)
 			{
-				DiscordClient.changePresence(detailsText, SONG.song + " (" + storyDifficultyText + ")", iconP2.getCharacter(), true, songLength - Conductor.songPosition - ClientPrefs.noteOffset);
+				DiscordClient.changePresence(detailsText, SONG.song + " (" + storyDifficultyText + ")", iconP2.getCharacter(), true, Math.max(0, songLength - Conductor.chartPosition));
 			}
 			else
 			{
@@ -2364,7 +2372,7 @@ class PlayState extends MusicBeatState
 		{
 			if (Conductor.songPosition > 0.0)
 			{
-				DiscordClient.changePresence(detailsText, SONG.song + " (" + storyDifficultyText + ")", iconP2.getCharacter(), true, songLength - Conductor.songPosition - ClientPrefs.noteOffset);
+				DiscordClient.changePresence(detailsText, SONG.song + " (" + storyDifficultyText + ")", iconP2.getCharacter(), true, Math.max(0, songLength - Conductor.chartPosition));
 			}
 			else
 			{
@@ -2390,7 +2398,7 @@ class PlayState extends MusicBeatState
 
 	function resyncVocals():Void
 	{
-		if (finishTimer != null)
+		if (finishTimer != null || endingSong || songAudioCompleted)
 			return;
 
 		if (!FlxG.sound.music.playing)
@@ -2428,6 +2436,22 @@ class PlayState extends MusicBeatState
 	var startedCountdown:Bool = false;
 	var canPause:Bool = true;
 
+	function checkSongFinished():Bool
+	{
+		if (startingSong || paused || endingSong || songLength <= 0) return false;
+
+		var music = FlxG.sound.music;
+		// Native audio can reset its position at the end of playback.
+		// Preserve the end tolerance using the audio timeline without the note offset.
+		var endThreshold = songLength - Math.min(200, songLength / 2);
+		var reachedEnd = music != null && Math.max(music.time, Conductor.songPosition) >= endThreshold;
+		if (!songAudioCompleted && !reachedEnd) return false;
+
+		songAudioCompleted = false;
+		finishSong();
+		return true;
+	}
+
 	override public function update(elapsed:Float)
 	{
 		if (vanillaHandler != null) vanillaHandler.update(elapsed);
@@ -2435,6 +2459,9 @@ class PlayState extends MusicBeatState
 		try
 		{
 			callOnLuas('onUpdate', [elapsed]);
+
+		// Detect completion before MusicBeatState can resynchronize the playhead.
+		if (checkSongFinished()) return;
 
 		if (!inCutscene)
 		{
@@ -2623,7 +2650,7 @@ class PlayState extends MusicBeatState
 			if (startedCountdown && Conductor.songPosition >= 0)
 				startSong();
 			else if (!startedCountdown)
-				Conductor.songPosition = -Conductor.crochet * 5;
+				Conductor.songPosition = -Conductor.crochet * 5 + Math.min(0, ClientPrefs.noteOffset);
 		}
 		else
 		{
@@ -2641,14 +2668,7 @@ class PlayState extends MusicBeatState
 					// trace('MISSED FRAME');
 				}
 
-				var curTime:Float = Conductor.songPosition - ClientPrefs.noteOffset;
-				if (curTime < 0)
-					curTime = 0;
-
-				if (FlxG.sound.music != null && (curTime >= songLength || FlxG.sound.music.time >= FlxG.sound.music.length - 200) && !endingSong)
-				{
-					finishSong();
-				}
+				var curTime:Float = Math.max(0, Math.min(Conductor.chartPosition, songLength));
 
 				if (updateTime)
 				{
@@ -3781,6 +3801,7 @@ class PlayState extends MusicBeatState
 
 	public function finishSong(?ignoreNoteOffset:Bool = false):Void
 	{
+		if (endingSong) return;
 		endingSong = true;
 		var finishCallback:Void->Void = endSong; // In case you want to change it in a specific song.
 
@@ -4279,7 +4300,8 @@ class PlayState extends MusicBeatState
 			{
 				// more accurate hit time for the ratings?
 				var lastTime:Float = Conductor.songPosition;
-				Conductor.songPosition = FlxG.sound.music.time;
+				if (!startingSong && FlxG.sound.music != null && FlxG.sound.music.playing)
+					Conductor.songPosition = FlxG.sound.music.time;
 
 				var canMiss:Bool = !ClientPrefs.ghostTapping;
 
@@ -4897,11 +4919,6 @@ class PlayState extends MusicBeatState
 		}
 		charLuaArray = [];
 
-		#if hscript
-		if (FunkinLua.hscript != null)
-			FunkinLua.hscript = null;
-		#end
-
 		if (!ClientPrefs.controllerMode)
 		{
 			FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyPress);
@@ -4931,8 +4948,9 @@ class PlayState extends MusicBeatState
 	override function stepHit()
 	{
 		super.stepHit();
-		if (Math.abs(FlxG.sound.music.time - (Conductor.songPosition - Conductor.offset)) > (20 * playbackRate)
-			|| (SONG.needsVoices && vocals != null && vocals.playing && Math.abs(vocals.time - FlxG.sound.music.time) > (20 * playbackRate)))
+		if (!startingSong && !endingSong && FlxG.sound.music != null
+			&& (Math.abs(FlxG.sound.music.time - (Conductor.songPosition - Conductor.offset)) > (20 * playbackRate)
+			|| (SONG.needsVoices && vocals != null && vocals.playing && Math.abs(vocals.time - FlxG.sound.music.time) > (20 * playbackRate))))
 		{
 			resyncVocals();
 		}
@@ -5620,7 +5638,7 @@ class PlayState extends MusicBeatState
 
 	public function hasActiveCameraEvent():Bool
 	{
-		return cameraTimeline.length > 0 && Conductor.getStep(Conductor.songPosition) >= cameraTimeline[0].step;
+		return cameraTimeline.length > 0 && Conductor.getStep(Conductor.chartPosition) >= cameraTimeline[0].step;
 	}
 
 	public function updateCameraEvents(elapsed:Float):Void
@@ -5632,7 +5650,7 @@ class PlayState extends MusicBeatState
 			camFollowPos.setPosition(FlxMath.lerp(camFollowPos.x, camFollow.x, alpha), FlxMath.lerp(camFollowPos.y, camFollow.y, alpha));
 			return;
 		}
-		if (Conductor.songPosition < 0)
+		if (Conductor.chartPosition < 0)
 		{
 			var alpha = 1 - Math.exp(-elapsed * 2.4 * cameraSpeed * playbackRate);
 			camFollowPos.setPosition(FlxMath.lerp(camFollowPos.x, camFollow.x, alpha), FlxMath.lerp(camFollowPos.y, camFollow.y, alpha));
@@ -5643,6 +5661,6 @@ class PlayState extends MusicBeatState
 			cameraDirector = new CameraDirector(this, cameraTimeline);
 			cameraDirector.seek(0);
 		}
-		cameraDirector.update(Conductor.songPosition);
+		cameraDirector.update(Conductor.chartPosition);
 	}
 }

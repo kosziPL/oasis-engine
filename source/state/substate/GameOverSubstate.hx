@@ -1,7 +1,7 @@
 package state.substate;
 
 import backend.util.MathUtil;
-import objects.Character;
+import object.Character;
 import state.FreeplayState;
 import state.MusicBeatState;
 import state.PlayState;

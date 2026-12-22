@@ -1,7 +1,7 @@
 package state.option;
 
-import objects.BGSprite;
-import objects.Character;
+import object.BGSprite;
+import object.Character;
 import state.MusicBeatState;
 import ui.Alphabet;
 import ui.FadeTransition;
@@ -36,7 +36,7 @@ class NoteOffsetState extends MusicBeatState
 	var dumbTexts:FlxTypedGroup<FlxText>;
 
 	var barPercent:Float = 0;
-	var delayMin:Int = 0;
+	var delayMin:Int = -500;
 	var delayMax:Int = 500;
 	var timeBarBG:FlxSprite;
 	var timeBar:FlxBar;
@@ -163,7 +163,7 @@ class NoteOffsetState extends MusicBeatState
 		timeTxt.visible = false;
 		timeTxt.cameras = [camHUD];
 
-		barPercent = ClientPrefs.noteOffset;
+		barPercent = Math.max(delayMin, Math.min(ClientPrefs.noteOffset, delayMax));
 		updateNoteDelay();
 		
 		timeBarBG = new FlxSprite(0, timeTxt.y + 8).loadGraphic(Path.image('timeBar'));
@@ -200,6 +200,7 @@ class NoteOffsetState extends MusicBeatState
 		add(changeModeText);
 		updateMode();
 
+		Conductor.bpmChangeMap = [];
 		Conductor.changeBPM(128.0);
 		FlxG.sound.playMusic(Path.music('offsetSong'), 1, true);
 
@@ -458,7 +459,7 @@ class NoteOffsetState extends MusicBeatState
 	function updateNoteDelay()
 	{
 		ClientPrefs.noteOffset = Math.round(barPercent);
-		timeTxt.text = 'Current offset: ' + Math.floor(barPercent) + ' ms';
+		timeTxt.text = 'Current offset: ' + ClientPrefs.noteOffset + ' ms';
 	}
 
 	function updateMode()

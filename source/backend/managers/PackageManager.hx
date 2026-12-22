@@ -21,11 +21,25 @@ typedef Package = {
 
 class PackageManager
 {
+	static var packageRegistry: Map<String, Package> = [];
+
 //	public function new(pkg: Package) {
 //		pkg = this.pkg;     Man wtf just did I do
 //	}
 
-	 public static function createPackage(id: String): Null<Package> {
+	public static function init() {
+		ContentManager.registerAllPackages();
+
+		var pkgs = ContentManager.getAllContent();
+
+		for (pkg in pkgs) {
+			createPackage(pkg);
+		}
+
+		ContentManager.onPackagesChanged.add(syncPackages);
+	}
+
+	 public static function createPackage(id: String): Void {
 		 if (ContentManager.isContentExist(id)) {
 			 var jsonPath = ContentManager.getContentPath(id) + "/package.json";
 
@@ -34,34 +48,35 @@ class PackageManager
 					 var json = File.getContent(jsonPath);
 					 var jsonContent = Json.parse(json);
 
-					 return {
-						 name: jsonContent.name,
-						 description: jsonContent.description,
-						 version: jsonContent.version,
-						 author: jsonContent.author,
-						 window_name: jsonContent.window_name,
-						 website: jsonContent.website,
-						 color: jsonContent.color,
-						 discord_rpc: jsonContent.discord_rpc
-					 }
+					 packageRegistry.set(
+						 id,
+						 {
+							 name: jsonContent.name,
+							 description: jsonContent.description,
+							 version: jsonContent.version,
+							 author: jsonContent.author,
+							 window_name: jsonContent.window_name,
+							 website: jsonContent.website,
+							 color: jsonContent.color,
+							 discord_rpc: jsonContent.discord_rpc
+						 }
+					 );
+
 				 }
 				 catch (e:Dynamic) {
 					 trace('Failed to load package "${id}: ${e}');
 				 }
-
-				 return {
-					 name: "Unknown mod",
-					 description: "",
-					 version: "0",
-					 author: ["unknown"],
-					 window_name: null,
-					 website: null,
-					 color: null,
-					 discord_rpc: null
-				 };
 			 }
 		 }
-
-		 return null;
 	 }
+
+	public static function syncPackages(changes: PackageChanges) {
+		for (pack in changes.added) {
+			createPackage(pack);
+		}
+
+		for (pack in changes.removed) {
+			packageRegistry.remove(pack);
+		}
+	}
 }

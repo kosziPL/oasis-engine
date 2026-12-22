@@ -3,7 +3,7 @@ package state;
 import backend.managers.DifficultyManager;
 import backend.util.MathUtil;
 import backend.modding.FunkinLua;
-import objects.MenuCharacter;
+import object.MenuCharacter;
 import state.substate.GameplayChangersSubstate;
 import state.substate.ResetScoreSubState;
 import ui.MenuItem;

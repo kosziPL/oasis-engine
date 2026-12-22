@@ -1,7 +1,7 @@
 package backend.managers;
 
 import backend.util.FileUtil;
-import animateatlas.AtlasFrameMaker;
+import backend.animateatlas.AtlasFrameMaker;
 import flixel.math.FlxPoint;
 import flixel.graphics.frames.FlxFrame.FlxFrameAngle;
 import openfl.geom.Rectangle;

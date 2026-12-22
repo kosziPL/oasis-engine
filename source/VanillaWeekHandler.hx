@@ -2,7 +2,7 @@ package;
 
 import backend.util.FileUtil;
 import CutsceneHandler;
-import animateatlas.AtlasFrameMaker;
+import backend.animateatlas.AtlasFrameMaker;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.addons.effects.FlxTrail;
@@ -16,8 +16,8 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.util.FlxSort;
 import flixel.util.FlxTimer;
-import objects.BGSprite;
-import objects.Character;
+import object.BGSprite;
+import object.Character;
 import state.PlayState;
 import state.substate.GameOverSubstate;
 import ui.Achievements;
@@ -1088,7 +1088,7 @@ class VanillaWeekHandler
 		if (character.curCharacter != 'pico-speaker') return;
 
 		var notes = character.animationNotes;
-		if (notes.length > 0 && Conductor.songPosition > notes[0][0])
+		if (notes.length > 0 && Conductor.chartPosition > notes[0][0])
 		{
 			var shot = (notes.shift()[1] > 2 ? 3 : 1) + FlxG.random.int(0, 1);
 			character.playAnim('shoot' + shot, true);
@@ -1521,7 +1521,7 @@ class TankmenBG extends FlxSprite
 
 		if(animation.curAnim.name == "run")
 		{
-			var speed:Float = (Conductor.songPosition - strumTime) * tankSpeed;
+			var speed:Float = (Conductor.chartPosition - strumTime) * tankSpeed;
 			if(goingRight)
 				x = (0.02 * FlxG.width - endingOffset) + speed;
 			else
@@ -1532,7 +1532,7 @@ class TankmenBG extends FlxSprite
 			kill();
 		}
 
-		if(Conductor.songPosition > strumTime)
+		if(Conductor.chartPosition > strumTime)
 		{
 			animation.play('shot');
 			if(goingRight)

@@ -2,8 +2,8 @@ package state.editor;
 
 import backend.util.ColorUtil;
 import backend.util.FileUtil;
-import objects.BGSprite;
-import objects.Character;
+import object.BGSprite;
+import object.Character;
 import state.MusicBeatState;
 import state.PlayState;
 import state.TitleState;
@@ -11,7 +11,7 @@ import ui.hud.HealthIcon;
 #if desktop
 import Discord.DiscordClient;
 #end
-import animateatlas.AtlasFrameMaker;
+import backend.animateatlas.AtlasFrameMaker;
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.FlxSprite;

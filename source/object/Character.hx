@@ -1,7 +1,7 @@
-package objects;
+package object;
 
 import state.PlayState;
-import animateatlas.AtlasFrameMaker;
+import backend.animateatlas.AtlasFrameMaker;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.addons.effects.FlxTrail;

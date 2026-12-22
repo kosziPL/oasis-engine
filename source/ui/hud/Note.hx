@@ -1,6 +1,6 @@
 package ui.hud;
 
-import objects.Character;
+import object.Character;
 import state.PlayState;
 import flixel.FlxG;
 import flixel.FlxSprite;

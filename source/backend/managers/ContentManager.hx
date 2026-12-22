@@ -5,6 +5,11 @@ import openfl.utils.AssetType;
 import sys.FileSystem;
 import flixel.util.FlxSignal;
 
+typedef PackageChanges = {
+	var added:Array<String>;
+	var removed:Array<String>;
+}
+
 typedef ContentPackage = {
 	var id: String;
 	var path: String;
@@ -15,7 +20,7 @@ class ContentManager
 	public static var contentFolder: String = "/assets/content/";
 	public static var contentArray: Array<ContentPackage> = [];
 
-	public static var onPackagesChanged(default, null): FlxSignal = new FlxSignal();
+	public static var onPackagesChanged(default, null): FlxTypedSignal<PackageChanges->Void> = new FlxTypedSignal();
 	public static var onPackagesRefreshed(default, null): FlxSignal = new FlxSignal();
 
 	public static function getAllContent(): Array<String> {
@@ -86,10 +91,32 @@ class ContentManager
 		contentArray = [];
 		registerAllPackages();
 
-		if (hasPackagesChanged(prev))
-			onPackagesChanged.dispatch();
+		var changes = getPackageChanges(prev);
+
+		if (changes.added.length > 0 || changes.removed.length > 0)
+			onPackagesChanged.dispatch(changes);
 
 		onPackagesRefreshed.dispatch();
+	}
+
+	public static function getPackageChanges(prev: Array<ContentPackage>): PackageChanges {
+		var added:Array<String> = [];
+		var removed:Array<String> = [];
+
+		for (pack in prev) {
+			if (!isContentExist(pack.id))
+				removed.push(pack.id);
+		}
+
+		for (pack in contentArray) {
+			if (!prev.exists(p -> p.id == pack.id))
+				added.push(pack.id);
+		}
+
+		return {
+			added: added,
+			removed: removed
+		}
 	}
 
 	private static function hasPackagesChanged(prev: Array<ContentPackage>): Bool {

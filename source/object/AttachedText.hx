@@ -1,4 +1,4 @@
-package objects;
+package object;
 
 import ui.Alphabet;
 import flixel.FlxSprite;

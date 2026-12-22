@@ -123,7 +123,7 @@ setShaderColor(object, property, color)
 
 Character scripts resolve their bound character through `itself` in property access. Reusing one script path for several performers currently rebinds the same loaded script; it does not create independent instances.
 
-Lua's `version` global reports Oasis's version. Inherited HScript facilities should not be confused with a new standalone Oasis HScript mod loader.
+Lua's `version` global reports Oasis's version. The `runHaxeCode` and `addHaxeLibrary` callbacks use [FunkinHScript](source/backend/modding/FunkinHScript.hx). Each Lua script gets its own HScript interpreter on demand, while `setVar`, `getVar` and `removeVar` share gameplay variables through the active play state. The standalone HScript runtime also accepts a package ID for future package-specific API bindings. Automatic loading of HScript files from content packages is still planned.
 
 ## Generated files
 

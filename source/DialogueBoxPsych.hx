@@ -1,6 +1,6 @@
 package;
 
-import objects.DialogueCharacter;
+import object.DialogueCharacter;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.addons.text.FlxTypeText;

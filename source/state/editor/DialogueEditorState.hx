@@ -1,6 +1,6 @@
 package state.editor;
 
-import objects.DialogueCharacter;
+import object.DialogueCharacter;
 import state.MusicBeatState;
 import state.TitleState;
 #if desktop

@@ -1,6 +1,6 @@
 package state.substate;
 
-import objects.AttachedText;
+import object.AttachedText;
 import ui.Alphabet;
 #if desktop
 import Discord.DiscordClient;

@@ -3,7 +3,7 @@ package state;
 import backend.util.FileUtil;
 import backend.util.MathUtil;
 import backend.util.SystemUtil;
-import objects.AttachedSprite;
+import object.AttachedSprite;
 import ui.Alphabet;
 #if desktop
 import Discord.DiscordClient;

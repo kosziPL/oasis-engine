@@ -1,21 +1,21 @@
-package animateatlas.tilecontainer;
+package backend.animateatlas.tilecontainer;
 
 import openfl.display.Tileset;
-import animateatlas.JSONData.PointData;
+import backend.animateatlas.JSONData.PointData;
 import openfl.errors.ArgumentError;
 import openfl.geom.Rectangle;
 import openfl.errors.Error;
-import animateatlas.JSONData.ElementData;
-import animateatlas.HelperEnums.LoopMode;
-import animateatlas.HelperEnums.SymbolType;
+import backend.animateatlas.JSONData.ElementData;
+import backend.animateatlas.HelperEnums.LoopMode;
+import backend.animateatlas.HelperEnums.SymbolType;
 import openfl.display.FrameLabel;
-import animateatlas.JSONData.SymbolData;
-import animateatlas.JSONData.SymbolInstanceData;
-import animateatlas.JSONData.LayerData;
-import animateatlas.JSONData.BitmapPosData;
-import animateatlas.JSONData.Matrix3DData;
-import animateatlas.JSONData.LayerFrameData;
-import animateatlas.JSONData.ColorData;
+import backend.animateatlas.JSONData.SymbolData;
+import backend.animateatlas.JSONData.SymbolInstanceData;
+import backend.animateatlas.JSONData.LayerData;
+import backend.animateatlas.JSONData.BitmapPosData;
+import backend.animateatlas.JSONData.Matrix3DData;
+import backend.animateatlas.JSONData.LayerFrameData;
+import backend.animateatlas.JSONData.ColorData;
 import openfl.geom.Matrix;
 import openfl.geom.ColorTransform;
 import openfl.display.DisplayObjectContainer;
@@ -132,7 +132,7 @@ class TileContainerSymbol extends TileContainer {
 		_composedFrame = _currentFrame;
 	}
 
-	@:access(animateatlas)
+	@:access(backend.animateatlas)
 	private function updateLayer(layerIndex:Int):Void {
 		var layer:TileContainer = getLayer(layerIndex);
 		var frameData:LayerFrameData = getFrameData(layerIndex, _currentFrame);
@@ -223,7 +223,7 @@ class TileContainerSymbol extends TileContainer {
 		}
 	}
 
-	@:access(animateatlas)
+	@:access(backend.animateatlas)
 	public function setBitmap(data:BitmapPosData):Void {
 		if (data != null) {
 			var spriteData = _library.getSpriteData(data.name + "");

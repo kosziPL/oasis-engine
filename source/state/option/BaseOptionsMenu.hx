@@ -1,7 +1,7 @@
 package state.option;
 
-import objects.AttachedText;
-import objects.Character;
+import object.AttachedText;
+import object.Character;
 import state.substate.MusicBeatSubstate;
 import ui.Alphabet;
 #if desktop

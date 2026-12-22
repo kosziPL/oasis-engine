@@ -1,9 +1,9 @@
 package backend.modding;
 
 import backend.managers.DifficultyManager;
-import objects.Character;
-import objects.ModchartSprite;
-import objects.ModchartText;
+import object.Character;
+import object.ModchartSprite;
+import object.ModchartText;
 import state.FreeplayState;
 import state.LoadingState;
 import state.MainMenuState;
@@ -13,7 +13,6 @@ import state.StoryMenuState;
 import state.substate.CustomSubstate;
 import state.substate.GameOverSubstate;
 import state.substate.PauseSubState;
-import ui.Alphabet;
 import ui.FadeTransition;
 import openfl.display.BitmapData;
 import ui.hud.StrumNote;
@@ -24,7 +23,7 @@ import llua.State;
 import llua.Convert;
 #end
 
-import animateatlas.AtlasFrameMaker;
+import backend.animateatlas.AtlasFrameMaker;
 import flixel.FlxG;
 import flixel.addons.effects.FlxTrail;
 import flixel.input.keyboard.FlxKey;
@@ -63,12 +62,6 @@ import Type.ValueType;
 import Controls;
 import DialogueBoxPsych;
 
-#if hscript
-import hscript.Parser;
-import hscript.Interp;
-import hscript.Expr;
-#end
-
 #if desktop
 import Discord;
 #end
@@ -90,13 +83,15 @@ class FunkinLua {
 	#end
 	public var camTarget:FlxCamera;
 	public var scriptName:String = '';
+	public final packageId:Null<String>;
 	public var closed:Bool = false;
 
 	#if hscript
-	public static var hscript:HScript = null;
+	public var hscript(default, null):FunkinHScript = null;
 	#end
 	
-	public function new(script:String) {
+	public function new(script:String, ?packageId:String) {
+		this.packageId = packageId;
 		#if LUA_ALLOWED
 		lua = LuaL.newstate();
 		LuaL.openlibs(lua);
@@ -151,7 +146,6 @@ class FunkinLua {
 			return;
 		}
 		scriptName = script;
-		initHaxeModule();
 
 		trace('lua file loaded succesfully:' + script);
 
@@ -947,9 +941,8 @@ class FunkinLua {
 			var retVal:Dynamic = null;
 
 			#if hscript
-			initHaxeModule();
 			try {
-				retVal = hscript.execute(codeToRun);
+				retVal = initHaxeModule().execute(codeToRun);
 			}
 			catch (e:Dynamic) {
 				luaTrace(scriptName + ":" + lastCalledFunction + " - " + e, false, false, FlxColor.RED);
@@ -965,13 +958,12 @@ class FunkinLua {
 
 		Lua_helper.add_callback(lua, "addHaxeLibrary", function(libName:String, ?libPackage:String = '') {
 			#if hscript
-			initHaxeModule();
 			try {
 				var str:String = '';
 				if(libPackage.length > 0)
 					str = libPackage + '.';
 
-				hscript.variables.set(libName, resolveScriptClass(str + libName));
+				initHaxeModule().variables.set(libName, resolveScriptClass(str + libName));
 			}
 			catch (e:Dynamic) {
 				luaTrace(scriptName + ":" + lastCalledFunction + " - " + e, false, false, FlxColor.RED);
@@ -2912,13 +2904,14 @@ class FunkinLua {
 	}
 
 	#if hscript
-	public function initHaxeModule()
+	public function initHaxeModule():FunkinHScript
 	{
-		if(hscript == null)
+		if (hscript == null)
 		{
 			trace('initializing haxe interp for: $scriptName');
-			hscript = new HScript(); //TO DO: Fix issue with 2 scripts not being able to use the same variable names
+			hscript = new FunkinHScript(scriptName, packageId, PlayState.instance);
 		}
+		return hscript;
 	}
 	#end
 
@@ -2939,7 +2932,7 @@ class FunkinLua {
 			case 'FunkinLua': FunkinLua;
 			case 'DebugLuaText': DebugLuaText;
 			#if hscript
-			case 'HScript': HScript;
+			case 'HScript' | 'FunkinHScript' | 'backend.modding.FunkinLua.HScript': FunkinHScript;
 			#end
 			case 'CustomFadeTransition': FadeTransition;
 			case 'Alphabet', 'AlphaCharacter', 'Achievements', 'AchievementObject', 'AttachedAchievement', 'MenuItem':
@@ -2948,11 +2941,15 @@ class FunkinLua {
 				Type.resolveClass('ui.hud.' + name);
 			default:
 				var cls = Type.resolveClass(name);
+				if (cls == null && name.startsWith('objects.'))
+					cls = Type.resolveClass('object.' + name.substr('objects.'.length));
+				if (cls == null && name.startsWith('animateatlas.'))
+					cls = Type.resolveClass('backend.' + name);
 				if (cls == null && name.indexOf('.') == -1)
 				{
 					cls = Type.resolveClass('state.' + name);
 					if (cls == null) cls = Type.resolveClass('state.substate.' + name);
-					if (cls == null) cls = Type.resolveClass('objects.' + name);
+					if (cls == null) cls = Type.resolveClass('object.' + name);
 				}
 				cls;
 		}
@@ -3530,6 +3527,10 @@ class FunkinLua {
 	#end
 
 	public function stop() {
+		#if hscript
+		hscript = null;
+		#end
+		if (runningScript == this) runningScript = null;
 		#if LUA_ALLOWED
 		if(lua == null) {
 			return;
@@ -3565,70 +3566,3 @@ class DebugLuaText extends FlxText
 		if(disableTime < 1) alpha = disableTime;
 	}
 }
-
-#if hscript
-class HScript
-{
-	public static var parser:Parser = new Parser();
-	public var interp:Interp;
-
-	public var variables(get, never):Map<String, Dynamic>;
-
-	public function get_variables()
-	{
-		return interp.variables;
-	}
-
-	public function new()
-	{
-		interp = new Interp();
-		interp.variables.set('FlxG', FlxG);
-		interp.variables.set('FlxSprite', FlxSprite);
-		interp.variables.set('FlxCamera', FlxCamera);
-		interp.variables.set('FlxTimer', FlxTimer);
-		interp.variables.set('FlxTween', FlxTween);
-		interp.variables.set('FlxEase', FlxEase);
-		interp.variables.set('PlayState', PlayState);
-		interp.variables.set('game', PlayState.instance);
-		interp.variables.set('Path', Path);
-		interp.variables.set('Conductor', Conductor);
-		interp.variables.set('ClientPrefs', ClientPrefs);
-		interp.variables.set('Character', Character);
-		interp.variables.set('Alphabet', Alphabet);
-		interp.variables.set('CustomSubstate', CustomSubstate);
-		#if (!flash && sys)
-		interp.variables.set('FlxRuntimeShader', FlxRuntimeShader);
-		#end
-		interp.variables.set('ShaderFilter', openfl.filters.ShaderFilter);
-		interp.variables.set('StringTools', StringTools);
-
-		interp.variables.set('setVar', function(name:String, value:Dynamic)
-		{
-			PlayState.instance.variables.set(name, value);
-		});
-		interp.variables.set('getVar', function(name:String)
-		{
-			var result:Dynamic = null;
-			if(PlayState.instance.variables.exists(name)) result = PlayState.instance.variables.get(name);
-			return result;
-		});
-		interp.variables.set('removeVar', function(name:String)
-		{
-			if(PlayState.instance.variables.exists(name))
-			{
-				PlayState.instance.variables.remove(name);
-				return true;
-			}
-			return false;
-		});
-	}
-
-	public function execute(codeToRun:String):Dynamic
-	{
-		@:privateAccess
-		HScript.parser.line = 1;
-		HScript.parser.allowTypes = true;
-		return interp.execute(HScript.parser.parseString(codeToRun));
-	}
-}
-#end

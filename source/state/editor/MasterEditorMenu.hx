@@ -1,6 +1,6 @@
 package state.editor;
 
-import objects.Character;
+import object.Character;
 import state.FreeplayState;
 import state.LoadingState;
 import state.MainMenuState;

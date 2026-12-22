@@ -1,10 +1,10 @@
-package animateatlas.tilecontainer;
+package backend.animateatlas.tilecontainer;
 
-import animateatlas.HelperEnums.LoopMode;
-import animateatlas.HelperEnums.SymbolType;
+import backend.animateatlas.HelperEnums.LoopMode;
+import backend.animateatlas.HelperEnums.SymbolType;
 import openfl.display.TileContainer;
 
-@:access(animateatlas.tilecontainer.TileContainerSymbol)
+@:access(backend.animateatlas.tilecontainer.TileContainerSymbol)
 class TileContainerMovieClip extends TileContainer {
 	public var framerate(get, set):Float;
 	public var currentLabel(get, set):String;

@@ -1,6 +1,9 @@
 package backend.modding;
 
-import backend.managers.DifficultyManager;
+import backend.WeekData;
+import backend.manager.Highscore;
+
+import backend.manager.DifficultyManager;
 import object.Character;
 import object.ModchartSprite;
 import object.ModchartText;
@@ -59,11 +62,11 @@ import sys.io.File;
 #end
 
 import Type.ValueType;
-import Controls;
-import DialogueBoxPsych;
+import backend.Controls;
+import ui.DialogueBoxPsych;
 
 #if desktop
-import Discord;
+import backend.Discord;
 #end
 
 using StringTools;
@@ -2935,12 +2938,37 @@ class FunkinLua {
 			case 'HScript' | 'FunkinHScript' | 'backend.modding.FunkinLua.HScript': FunkinHScript;
 			#end
 			case 'CustomFadeTransition': FadeTransition;
-			case 'Alphabet', 'AlphaCharacter', 'Achievements', 'AchievementObject', 'AttachedAchievement', 'MenuItem':
+			case 'AlphabetMarqueeShader': ui.shader.AlphabetMarqueeShader;
+			case 'AsyncAssetPreloader': backend.threading.AsyncAssetPreloader;
+			case 'MainThreadDispatcher': backend.threading.MainThreadDispatcher;
+			case 'CustomPrefs': backend.legacy.CustomPrefs;
+			case 'BlendModeEffect': backend.shader.BlendModeEffect;
+			case 'ClientPrefs', 'Section':
+				Type.resolveClass('backend.core.' + name);
+			case 'ChartBSONHandler', 'CutsceneHandler':
+				Type.resolveClass('backend.handler.' + name);
+			case 'ChartParser', 'Controls', 'DynamicStreamLoader', 'PlayerSettings', 'Snd', 'SndTV', 'StageData', 'WeekData':
+				Type.resolveClass('backend.' + name);
+			case 'DiscordClient' | 'Discord.DiscordClient' | 'backend.Discord.DiscordClient':
+				Type.resolveClass('backend.DiscordClient');
+			case 'Highscore':
+				Type.resolveClass('backend.manager.Highscore');
+			case 'InputFormatter', 'NullDiagnostics':
+				Type.resolveClass('backend.util.' + name);
+			case 'CheckboxThingie', 'FlxUIDropDownMenuCustom', 'FlxUIDropDownHeader':
+				Type.resolveClass('ui.element.' + name);
+			case 'ColorSwap', 'ColorSwapShader':
+				Type.resolveClass('ui.util.' + name);
+			case 'OverlayShader', 'WiggleEffect', 'WiggleShader':
+				Type.resolveClass('ui.shader.' + name);
+			case 'Alphabet', 'AlphaCharacter', 'Achievements', 'AchievementObject', 'AttachedAchievement', 'MenuItem', 'DialogueBoxPsych', 'SmartCamera', 'SoundTraying', 'TypedAlphabet':
 				Type.resolveClass('ui.' + name);
 			case 'Note', 'StrumNote', 'HealthIcon', 'NoteSplash':
 				Type.resolveClass('ui.hud.' + name);
 			default:
 				var cls = Type.resolveClass(name);
+				if (cls == null && name.startsWith('backend.managers.'))
+					cls = Type.resolveClass('backend.manager.' + name.substr('backend.managers.'.length));
 				if (cls == null && name.startsWith('objects.'))
 					cls = Type.resolveClass('object.' + name.substr('objects.'.length));
 				if (cls == null && name.startsWith('animateatlas.'))

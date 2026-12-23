@@ -1,8 +1,8 @@
 package state.substate;
 
 import ui.FadeTransition;
-import backend.managers.StickerManager;
-import backend.managers.StickerManager.StickerAssets;
+import backend.manager.StickerManager;
+import backend.manager.StickerManager.StickerAssets;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxSubState;

@@ -1,5 +1,9 @@
 package ui.hud;
 
+import ui.util.ColorSwap;
+
+import backend.legacy.CustomPrefs;
+
 import state.PlayState;
 import flixel.FlxG;
 import flixel.FlxSprite;

@@ -1,5 +1,8 @@
 package state;
 
+import backend.Controls;
+import backend.PlayerSettings;
+
 import state.substate.StickerFadeTransition;
 import ui.FadeTransition;
 import flixel.FlxG;

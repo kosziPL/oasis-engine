@@ -1,5 +1,8 @@
 package state.substate;
 
+import backend.Controls;
+import backend.PlayerSettings;
+
 import flixel.FlxG;
 import flixel.FlxSubState;
 import flixel.FlxBasic;

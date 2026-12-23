@@ -1,6 +1,9 @@
 package state.substate;
 
-import backend.managers.DifficultyManager;
+import backend.WeekData;
+import backend.manager.Highscore;
+
+import backend.manager.DifficultyManager;
 import ui.Alphabet;
 import ui.hud.HealthIcon;
 import flixel.FlxG;

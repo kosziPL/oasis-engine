@@ -1,5 +1,7 @@
 package state.editor;
 
+import backend.DynamicStreamLoader;
+
 import object.Character;
 import state.MusicBeatState;
 import state.PlayState;
@@ -22,8 +24,8 @@ import flixel.addons.ui.FlxUI;
 import flixel.addons.ui.FlxUIInputText;
 import flixel.addons.ui.FlxUINumericStepper;
 import flixel.addons.ui.FlxUITabMenu;
-import FlxUIDropDownMenuCustom;
-import FlxUIDropDownMenuCustom.FlxUIDropDownHeader;
+import ui.element.FlxUIDropDownMenuCustom;
+import ui.element.FlxUIDropDownMenuCustom.FlxUIDropDownHeader;
 import haxe.Json;
 
 using StringTools;
@@ -657,7 +659,7 @@ class CameraEditorState extends PlayState
 		seekTo(0);
 		if (loadError) notify('Camera file could not be read. Save is blocked to protect it. See the log.', 12);
 		#if desktop
-		Discord.DiscordClient.changePresence('Camera Editor', PlayState.SONG.song);
+		backend.Discord.DiscordClient.changePresence('Camera Editor', PlayState.SONG.song);
 		#end
 	}
 

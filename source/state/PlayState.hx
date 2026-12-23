@@ -1,6 +1,14 @@
 package state;
 
-import backend.managers.DifficultyManager;
+import backend.DynamicStreamLoader;
+import backend.WeekData;
+import backend.manager.Highscore;
+import ui.SmartCamera;
+
+import backend.threading.AsyncAssetPreloader;
+import backend.threading.MainThreadDispatcher;
+
+import backend.manager.DifficultyManager;
 import backend.util.MathUtil;
 import backend.modding.FunkinLua;
 import object.AttachedSprite;
@@ -12,10 +20,10 @@ import state.substate.PauseSubState;
 import state.substate.StickerFadeTransition;
 import flixel.graphics.FlxGraphic;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
-import Section.SwagSection;
-import WiggleEffect.WiggleEffectType;
+import backend.core.Section.SwagSection;
+import ui.shader.WiggleEffect.WiggleEffectType;
 import flixel.FlxBasic;
 import flixel.FlxCamera;
 import flixel.FlxG;
@@ -70,10 +78,10 @@ import flixel.effects.particles.FlxEmitter;
 import flixel.effects.particles.FlxParticle;
 import flixel.util.FlxSave;
 import flixel.animation.FlxAnimationController;
-import StageData;
-import DialogueBoxPsych;
-import backend.managers.StickerManager;
-import backend.managers.StickerManager.StickerAssets;
+import backend.StageData;
+import ui.DialogueBoxPsych;
+import backend.manager.StickerManager;
+import backend.manager.StickerManager.StickerAssets;
 #if !flash
 import flixel.addons.display.FlxRuntimeShader;
 import openfl.filters.ShaderFilter;
@@ -3007,7 +3015,7 @@ class PlayState extends MusicBeatState
 			var camY = gpPos.y;
 			gpPos.put();
 
-			var section:Section.SwagSection = null;
+			var section:backend.core.Section.SwagSection = null;
 			if (SONG.notes[curSection] != null)
 			{
 				section = SONG.notes[curSection];
@@ -5479,7 +5487,7 @@ class PlayState extends MusicBeatState
 	public function getDefaultCameraPosition():FlxPoint
 	{
 		var pos:FlxPoint = new FlxPoint(0, 0);
-		var section:Section.SwagSection = null;
+		var section:backend.core.Section.SwagSection = null;
 		if (SONG != null && SONG.notes != null && SONG.notes[curSection] != null)
 		{
 			section = SONG.notes[curSection];
@@ -5588,7 +5596,7 @@ class PlayState extends MusicBeatState
 
 	public function getGameplayCameraPosition():FlxPoint
 	{
-		var section:Section.SwagSection = null;
+		var section:backend.core.Section.SwagSection = null;
 		if (SONG != null && SONG.notes != null && SONG.notes[curSection] != null)
 		{
 			section = SONG.notes[curSection];

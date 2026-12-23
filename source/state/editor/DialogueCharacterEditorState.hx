@@ -1,10 +1,13 @@
 package state.editor;
 
+import ui.TypedAlphabet;
+import ui.element.FlxUIDropDownMenuCustom;
+
 import object.DialogueCharacter;
 import state.MusicBeatState;
 import state.TitleState;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -28,7 +31,7 @@ import openfl.events.Event;
 import openfl.events.IOErrorEvent;
 import flash.net.FileFilter;
 import haxe.Json;
-import DialogueBoxPsych;
+import ui.DialogueBoxPsych;
 import flixel.FlxCamera;
 import flixel.group.FlxSpriteGroup;
 import lime.system.Clipboard;

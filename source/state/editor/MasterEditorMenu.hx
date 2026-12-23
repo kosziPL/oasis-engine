@@ -1,5 +1,7 @@
 package state.editor;
 
+import backend.WeekData;
+
 import object.Character;
 import state.FreeplayState;
 import state.LoadingState;
@@ -7,7 +9,7 @@ import state.MainMenuState;
 import state.MusicBeatState;
 import ui.Alphabet;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flixel.FlxG;
 import flixel.FlxSprite;

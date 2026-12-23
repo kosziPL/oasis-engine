@@ -1,6 +1,10 @@
 package state;
 
-import backend.managers.DifficultyManager;
+import backend.manager.Highscore;
+
+import backend.threading.MainThreadDispatcher;
+
+import backend.manager.DifficultyManager;
 import backend.util.MathUtil;
 import backend.modding.FunkinLua;
 import state.substate.FreeplayWeekSubstate;
@@ -10,7 +14,7 @@ import state.substate.StickerFadeTransition;
 import ui.Alphabet;
 import ui.hud.HealthIcon;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flash.text.TextField;
 import flixel.FlxG;
@@ -30,7 +34,7 @@ import flixel.ui.FlxBar;
 import lime.utils.Assets;
 import flixel.system.FlxSound;
 import openfl.utils.Assets as OpenFlAssets;
-import WeekData;
+import backend.WeekData;
 #if MODS_ALLOWED
 import sys.FileSystem;
 #end

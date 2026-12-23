@@ -1,8 +1,10 @@
 package state;
 
+import backend.WeekData;
+
 import ui.Achievements;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flixel.FlxG;
 import flixel.FlxObject;

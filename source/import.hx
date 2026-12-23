@@ -1,4 +1,5 @@
 import backend.core.Conductor;
 import backend.core.Song;
-import backend.managers.Path;
-import backend.managers.AssetManager;
+import backend.manager.Path;
+import backend.manager.AssetManager;
+import backend.core.ClientPrefs;

@@ -1,5 +1,7 @@
 package state.editor;
 
+import ui.element.FlxUIDropDownMenuCustom;
+
 import backend.util.ColorUtil;
 import backend.util.FileUtil;
 import object.BGSprite;
@@ -9,7 +11,7 @@ import state.PlayState;
 import state.TitleState;
 import ui.hud.HealthIcon;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import backend.animateatlas.AtlasFrameMaker;
 import flixel.FlxG;

@@ -1,10 +1,12 @@
 package state.option;
 
+import backend.util.InputFormatter;
+
 import object.AttachedText;
 import state.substate.MusicBeatSubstate;
 import ui.Alphabet;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flash.text.TextField;
 import flixel.FlxG;
@@ -26,7 +28,7 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxTimer;
 import flixel.input.keyboard.FlxKey;
 import flixel.graphics.FlxGraphic;
-import Controls;
+import backend.Controls;
 
 using StringTools;
 

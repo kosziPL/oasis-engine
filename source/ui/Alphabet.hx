@@ -1,5 +1,7 @@
 package ui;
 
+import ui.shader.AlphabetMarqueeShader;
+
 import backend.util.MathUtil;
 import flixel.FlxG;
 import flixel.FlxSprite;

@@ -6,7 +6,7 @@ import backend.util.SystemUtil;
 import object.AttachedSprite;
 import ui.Alphabet;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flash.text.TextField;
 import flixel.FlxG;

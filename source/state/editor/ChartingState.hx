@@ -1,6 +1,10 @@
 package state.editor;
 
-import backend.managers.DifficultyManager;
+import backend.StageData;
+import backend.manager.Highscore;
+import ui.element.FlxUIDropDownMenuCustom;
+
+import backend.manager.DifficultyManager;
 import backend.util.FileUtil;
 import backend.util.MathUtil;
 import object.AttachedSprite;
@@ -14,13 +18,13 @@ import ui.hud.HealthIcon;
 import ui.hud.Note;
 import ui.hud.StrumNote;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flash.geom.Rectangle;
 import haxe.Json;
 import haxe.format.JsonParser;
 import haxe.io.Bytes;
-import Section.SwagSection;
+import backend.core.Section.SwagSection;
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.FlxSprite;
@@ -5206,7 +5210,7 @@ class ChartingState extends MusicBeatState
 		}
 	}
 
-	function getSectionCamFocus(sec:Section.SwagSection):Int
+	function getSectionCamFocus(sec:backend.core.Section.SwagSection):Int
 	{
 		// SAFETY FALLBACK: If section is null, immediately return default auto focus (0)
 		if (sec == null)

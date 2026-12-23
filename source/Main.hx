@@ -1,5 +1,8 @@
 package;
 
+import backend.util.NullDiagnostics;
+import ui.SoundTraying;
+
 import state.TitleState;
 import flixel.graphics.FlxGraphic;
 import flixel.FlxG;
@@ -18,7 +21,7 @@ import lime.app.Application;
 import openfl.events.UncaughtErrorEvent;
 import haxe.CallStack;
 import haxe.io.Path as FilePath;
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 import sys.FileSystem;
 import sys.io.File;
 import sys.io.Process;
@@ -94,6 +97,9 @@ class Main extends Sprite
 		}
 	
 		ClientPrefs.loadDefaultKeys();
+		#if MODS_ALLOWED
+		Path.pushGlobalMods();
+		#end
 
 		var customGame = new FlxGame(
 			gameWidth, gameHeight, initialState, zoom,

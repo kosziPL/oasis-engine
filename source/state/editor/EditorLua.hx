@@ -25,11 +25,11 @@ import sys.FileSystem;
 import sys.io.File;
 #end
 import Type.ValueType;
-import Controls;
-import DialogueBoxPsych;
+import backend.Controls;
+import ui.DialogueBoxPsych;
 
 #if desktop
-import Discord;
+import backend.Discord;
 #end
 
 using StringTools;
@@ -181,7 +181,7 @@ class EditorLua {
 			}
 		});
 
-		Discord.DiscordClient.addLuaCallbacks(lua);
+		backend.Discord.DiscordClient.addLuaCallbacks(lua);
 
 		call('onCreate', []);
 		#end

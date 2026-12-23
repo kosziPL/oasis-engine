@@ -1,11 +1,14 @@
 package state;
 
+import backend.WeekData;
+
+import backend.manager.PackageManager;
 import backend.util.FileUtil;
 import backend.util.MathUtil;
 import object.AttachedSprite;
 import ui.Alphabet;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flash.text.TextField;
 import flixel.FlxG;
@@ -22,8 +25,6 @@ import flixel.system.FlxSound;
 import openfl.utils.Assets as OpenFlAssets;
 import sys.io.File;
 import sys.FileSystem;
-import haxe.Json;
-import haxe.format.JsonParser;
 import openfl.display.BitmapData;
 import flash.geom.Rectangle;
 import flixel.ui.FlxButton;
@@ -92,6 +93,7 @@ class ModsMenuState extends MusicBeatState
 		noModsTxt.screenCenter();
 		visibleWhenNoMods.push(noModsTxt);
 
+		var folders = Path.getModDirectories();
 		var path:String = 'customList.txt';
 		if(FileSystem.exists(path))
 		{
@@ -100,7 +102,7 @@ class ModsMenuState extends MusicBeatState
 			{
 				if(leMods[i].length > 0) {
 					var modSplit:Array<String> = leMods[i].split('|');
-					if(!Path.ignoreModFolders.contains(modSplit[0].toLowerCase()))
+					if(folders.contains(modSplit[0]))
 					{
 						addToModsList([modSplit[0], (modSplit[1] == '1')]);
 						//trace(modSplit[1]);
@@ -109,17 +111,8 @@ class ModsMenuState extends MusicBeatState
 			}
 		}
 
-		// FIND MOD FOLDERS
-		var boolshit = true;
-		if (FileSystem.exists("customList.txt")){
-			for (folder in Path.getModDirectories())
-			{
-				if(!Path.ignoreModFolders.contains(folder))
-				{
-					addToModsList([folder, true]); //i like it false by default. -bb //Well, i like it True! -Shadow
-				}
-			}
-		}
+		for (folder in folders)
+			addToModsList([folder, true]);
 		saveTxt();
 
 		selector = new AttachedSprite();
@@ -741,54 +734,13 @@ class ModMetadata
 		this.color = ModsMenuState.defaultColor;
 		this.restart = false;
 
-		//Try loading json
-		var path = Path.mods(folder + '/pack.json');
-		if(FileSystem.exists(path)) {
-			var rawJson:String = File.getContent(path);
-			if(rawJson != null && rawJson.length > 0) {
-				var stuff:Dynamic = Json.parse(rawJson);
-					//using reflects cuz for some odd reason my haxe hates the stuff.var shit
-					var colors:Array<Int> = Reflect.getProperty(stuff, "color");
-					var description:String = Reflect.getProperty(stuff, "description");
-					var name:String = Reflect.getProperty(stuff, "name");
-					var restart:Bool = Reflect.getProperty(stuff, "restart");
-
-				if(name != null && name.length > 0)
-				{
-					this.name = name;
-				}
-				if(description != null && description.length > 0)
-				{
-					this.description = description;
-				}
-				if(name == 'Name')
-				{
-					this.name = folder;
-				}
-				if(description == 'Description')
-				{
-					this.description = "No description provided.";
-				}
-				if(colors != null && colors.length > 2)
-				{
-					this.color = FlxColor.fromRGB(colors[0], colors[1], colors[2]);
-				}
-
-				this.restart = restart;
-				/*
-				if(stuff.name != null && stuff.name.length > 0)
-				{
-					this.name = stuff.name;
-				}
-				if(stuff.description != null && stuff.description.length > 0)
-				{
-					this.description = stuff.description;
-				}
-				if(stuff.color != null && stuff.color.length > 2)
-				{
-					this.color = FlxColor.fromRGB(stuff.color[0], stuff.color[1], stuff.color[2]);
-				}*/
-			}
+		var pkg = PackageManager.getPackage(folder);
+		if (pkg != null) {
+			this.name = pkg.name;
+			this.description = pkg.description;
+			this.restart = pkg.restart;
+			if (pkg.color != null)
+				this.color = pkg.color;
 		}
 	}
 }

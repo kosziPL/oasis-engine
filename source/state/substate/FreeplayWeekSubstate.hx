@@ -1,5 +1,7 @@
 package state.substate;
 
+import backend.WeekData;
+
 import ui.Alphabet;
 import flixel.FlxG;
 import flixel.FlxSprite;

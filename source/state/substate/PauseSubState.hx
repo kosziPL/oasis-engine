@@ -1,13 +1,16 @@
 package state.substate;
 
-import backend.managers.DifficultyManager;
+import backend.WeekData;
+import backend.manager.Highscore;
+
+import backend.manager.DifficultyManager;
 import state.FreeplayState;
 import state.LoadingState;
 import state.MusicBeatState;
 import state.PlayState;
 import state.StoryMenuState;
 import ui.Alphabet;
-import Controls.Control;
+import backend.Controls.Control;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxSubState;

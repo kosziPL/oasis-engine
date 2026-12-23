@@ -1,5 +1,7 @@
 package state;
 
+import backend.StageData;
+
 import lime.app.Promise;
 import lime.app.Future;
 import flixel.FlxG;

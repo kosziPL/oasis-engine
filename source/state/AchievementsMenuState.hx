@@ -4,7 +4,7 @@ import state.substate.AchievementResettingSubState;
 import ui.Achievements;
 import ui.Alphabet;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flash.text.TextField;
 import flixel.FlxG;

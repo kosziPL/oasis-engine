@@ -7,8 +7,8 @@ Oasis Engine is a standalone, experimental engine with a modified Psych Engine 0
 In an extracted engine build, create `assets/content` and place the mod there. Copy its contents, not an extra enclosing archive folder. Installing a mod does not require rebuilding the engine.
 
 ```text
-assets/custom/my-mod/
-├── pack.json
+assets/content/my-mod/
+├── package.json
 ├── weeks/
 │   ├── weekList.txt
 │   └── my-week.json
@@ -33,14 +33,16 @@ my-mod|1
 disabled-mod|0
 ```
 
-The loader also discovers unlisted directories. Use `|0` to disable a mod. `pack.json` contains display metadata. A minimal example is shown below. The inherited `runsGlobally` flag participates in global asset resolution. Generic song scripts are scoped separately; a global asset override does not guarantee every script runs in every song.
+The loader also discovers unlisted directories and enables them by default. Use `|0` to disable a mod. `package.json` contains package metadata, and the loader also supports legacy `pack.json` files. When both files exist, the loader uses `package.json` if it can be read. The inherited `runsGlobally` flag is used by global mod script and editor lookups. Generic gameplay scripts are scoped to their package.
 
-Example `assets/content`:
+Example `assets/content/my-mod/package.json`
 
 ```json
 {
   "name": "My Mod",
   "description": "An example mod for Oasis Engine.",
+  "version": "1.0.0",
+  "author": ["Mod author"],
   "restart": false,
   "runsGlobally": false,
   "color": [80, 180, 160]
@@ -51,24 +53,13 @@ Start with this layout and the engine's editors. The archived `docs/modTemplate.
 
 ## Asset resolution
 
-[AssetManager](source/backend/managers/AssetManager.hx) resolves keys such as `images/example.png`:
+[AssetManager](source/backend/manager/AssetManager.hx) resolves keys such as `images/example.png`:
 
-1. In base-game context (no current mod), an existing `assets/engine` file wins first.
-2. Otherwise, a matching entry in `assets/content` is tried.
-3. The current mod is tried, then global mods.
-4. Base FNF content and the OpenFL asset library provide fallbacks.
+1. If a package is active, look for the asset in that package.
+2. Search enabled packages in the global order defined by `customList.txt`, highest priority first. Unlisted discovered packages are appended to the order.
+3. Use engine assets and OpenFL asset libraries as fallbacks.
 
-Example override:
-
-```json
-{
-  "images/example.png": "my-mod"
-}
-```
-
-This points to `assets/content`. It does not override an existing base-game file in base-game context.
-
-`data/customPrefs.json` controls `load_tutorial`, `load_weeks`, `ignoreModWeekBlocks`, `default_note_asset_name`, and `title_tempo`. Week loading also checks `disable_base_game` in pack metadata, but currently only while adding unlisted mod directories. Do not rely on identical behavior for explicitly ordered mods.
+Packages can optionally set `default_note_asset_name` in `package.json` to select their default note and strum atlas. Song charts can override it with `arrowSkin`. The package's `data/customPrefs.json` controls `load_tutorial`, `load_weeks`, `ignoreModWeekBlocks`, and `title_tempo`, and still supports the legacy `default_note_asset_name` field. The manifest takes precedence for the default note atlas.
 
 ## Chart and character extensions
 

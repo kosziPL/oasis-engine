@@ -4,7 +4,7 @@ import object.MenuCharacter;
 import state.MusicBeatState;
 import state.TitleState;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flixel.FlxG;
 import flixel.FlxSprite;

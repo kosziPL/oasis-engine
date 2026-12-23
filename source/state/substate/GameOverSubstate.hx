@@ -1,5 +1,7 @@
 package state.substate;
 
+import backend.WeekData;
+
 import backend.util.MathUtil;
 import object.Character;
 import state.FreeplayState;

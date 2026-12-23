@@ -1,5 +1,7 @@
 package state.editor;
 
+import backend.StageData;
+
 import state.FreeplayState;
 import state.MusicBeatState;
 import state.PlayState;
@@ -19,9 +21,9 @@ import flixel.addons.ui.FlxUICheckBox;
 import flixel.addons.ui.FlxUINumericStepper;
 import flixel.addons.ui.FlxUITabMenu;
 import flixel.ui.FlxButton;
-import Section.SwagSection;
+import backend.core.Section.SwagSection;
 import openfl.utils.Assets as OpenFlAssets;
-import FlxUIDropDownMenuCustom;
+import ui.element.FlxUIDropDownMenuCustom;
 import openfl.display.BitmapData;
 
 using StringTools;

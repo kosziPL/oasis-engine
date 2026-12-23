@@ -15,7 +15,7 @@ import flixel.text.FlxText;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxColor;
 import flixel.tweens.FlxTween;
-import WeekData;
+import backend.WeekData;
 
 using StringTools;
 
@@ -59,7 +59,7 @@ class CameraSongSelectState extends MusicBeatState
 	override function create()
 	{
 		#if desktop
-		Discord.DiscordClient.changePresence("Camera Editor - Select Song", null);
+		backend.Discord.DiscordClient.changePresence("Camera Editor - Select Song", null);
 		#end
 
 		// Background (same colour as freeplay)

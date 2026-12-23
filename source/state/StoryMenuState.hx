@@ -1,6 +1,8 @@
 package state;
 
-import backend.managers.DifficultyManager;
+import backend.manager.Highscore;
+
+import backend.manager.DifficultyManager;
 import backend.util.MathUtil;
 import backend.modding.FunkinLua;
 import object.MenuCharacter;
@@ -8,7 +10,7 @@ import state.substate.GameplayChangersSubstate;
 import state.substate.ResetScoreSubState;
 import ui.MenuItem;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 #end
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -24,7 +26,7 @@ import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 import lime.net.curl.CURLCode;
 import flixel.graphics.FlxGraphic;
-import WeekData;
+import backend.WeekData;
 
 using StringTools;
 

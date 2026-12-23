@@ -1,9 +1,16 @@
 package state;
 
+import backend.PlayerSettings;
+import backend.WeekData;
+import backend.manager.Highscore;
+import ui.util.ColorSwap;
+
+import backend.legacy.CustomPrefs;
+
 import backend.util.MathUtil;
 import ui.Alphabet;
 #if desktop
-import Discord.DiscordClient;
+import backend.Discord.DiscordClient;
 import sys.thread.Thread;
 #end
 import flixel.FlxG;
@@ -18,6 +25,7 @@ import haxe.Json;
 import openfl.display.Bitmap;
 import openfl.display.BitmapData;
 #if MODS_ALLOWED
+import backend.manager.PackageManager;
 import sys.FileSystem;
 import sys.io.File;
 #end
@@ -198,43 +206,14 @@ class TitleState extends MusicBeatState
 		{
 			#if desktop
 			#if MODS_ALLOWED
-			var hasPack:Bool = false;
-			if (Path.currentModDirectory != null && Path.currentModDirectory.length > 0)
-			{
-				var path = Path.mods(Path.currentModDirectory + '/pack.json');
-				if (sys.FileSystem.exists(path))
-				{
-					var rawJson = sys.io.File.getContent(path);
-					if (rawJson != null && rawJson.length > 0)
-					{
-						hasPack = true;
-						var stuff:Dynamic = haxe.Json.parse(rawJson);
-						var discordRpc = Reflect.getProperty(stuff, "discord_rpc");
-						if (discordRpc != null)
-						{
-							var app_id:Dynamic = Reflect.getProperty(discordRpc, "app_id");
-							var inDev:Dynamic = Reflect.getProperty(discordRpc, "in_dev");
-							if (app_id != null)
-								DiscordClient.clientID = Std.string(app_id);
-							if (inDev != null)
-								DiscordClient.in_dev = (inDev == true);
-						}
-						var winName = Reflect.getProperty(stuff, "window_name");
-						if (winName != null && winName.length > 0)
-						{
-							lime.app.Application.current.window.title = winName;
-						}
-					}
-				}
-			}
+			var pkg = PackageManager.getPackage(Path.currentModDirectory);
+			var discordRpc = pkg != null ? pkg.discord_rpc : null;
+			DiscordClient.in_dev = discordRpc != null && discordRpc.in_dev;
+			if (discordRpc != null && discordRpc.app_id != null)
+				DiscordClient.clientID = discordRpc.app_id;
 
-			if (!hasPack)
-			{
-				// Ahhh Antigravity :sob:
-				// DiscordClient.clientID = "863222024192262205"; // Default FNF Psych Engine Client ID
-				DiscordClient.in_dev = false;
-				lime.app.Application.current.window.title = "Friday Night Funkin': Oasis Engine";
-			}
+			var winName = pkg != null ? pkg.window_name : null;
+			lime.app.Application.current.window.title = winName != null && winName.length > 0 ? winName : "Friday Night Funkin': Oasis Engine";
 			#end
 
 			if (!DiscordClient.isInitialized)

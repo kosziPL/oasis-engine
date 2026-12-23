@@ -6,7 +6,7 @@ import state.PlayState;
 import ui.hud.Note;
 import ui.hud.NoteSplash;
 import ui.hud.StrumNote;
-import Section.SwagSection;
+import backend.core.Section.SwagSection;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.util.FlxColor;
